@@ -150,6 +150,7 @@ section.portrait .photo img{width:100%;height:100%;object-fit:cover;object-posit
 section.portrait .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:60px;min-height:760px;align-items:center;padding-top:120px;padding-bottom:120px}
 section.portrait .wrap>div{grid-column:2}
 section.portrait p{color:#2A2622}
+section.portrait.noir{background:#0A0A0A}section.portrait.noir h2,section.portrait.noir .stats b{color:#F9F6F4}section.portrait.noir p,section.portrait.noir .stats span{color:rgba(249,246,244,.78)}section.portrait.noir .stats{border-color:rgba(249,246,244,.2)}section.portrait.noir .photo img{object-position:30% top}
 @media (max-width:860px){section.portrait .photo{position:relative;width:100%;height:440px}section.portrait .photo img{-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}section.portrait .wrap{grid-template-columns:1fr;min-height:0;padding-top:10px;padding-bottom:80px}section.portrait .wrap>div{grid-column:1}}
 
 .dark .equipe{border-top-color:rgba(249,246,244,.6)}.dark .equipe div{border-color:rgba(249,246,244,.18)}.dark .equipe p{color:rgba(249,246,244,.72)}.dark .equipe h3{color:#F9F6F4}
@@ -892,7 +893,7 @@ function pageAPropos(cfg) {
   return head(cfg, "À propos | Gilles Jr. Dulude, courtier immobilier résidentiel et commercial", "Ancien entrepreneur en construction devenu courtier immobilier résidentiel et commercial, Gilles Jr. Dulude accompagne les familles et les investisseurs de la Rive-Sud.") +
     header(cfg, "a-propos.html") +
     pageHero("À propos", "Le terrain <em>et le marché.</em>", "Plus de 20 ans d'expérience combinée en construction et en immobilier.") + `
-<section class="portrait"><div class="photo"><img src="assets/gilles-coude.jpg" alt="Gilles Jr. Dulude" loading="lazy"></div><div class="wrap">
+<section class="portrait dark noir"><div class="photo"><img src="assets/gilles-portrait-noir.jpg" srcset="assets/gilles-portrait-noir-m.jpg 800w, assets/gilles-portrait-noir.jpg 1500w" sizes="(max-width:860px) 100vw, 48vw" alt="Gilles Jr. Dulude" loading="lazy"></div><div class="wrap">
   <div>
     <p class="over">Mon parcours</p>
     <h2>Je vois ce que <em>les autres ne voient pas.</em></h2>
@@ -904,7 +905,7 @@ function pageAPropos(cfg) {
   </div>
 </div></section>
 
-${bandePhoto("", "salle-de-bain", "Le souci du détail, du chantier jusqu'au notaire.", "Obtenir mon évaluation", "evaluation.html")}
+${bandePhoto("", "erables-cuisine", "Le souci du détail, du chantier jusqu'au notaire.", "Obtenir mon évaluation", "evaluation.html")}
 
 <section><div class="wrap">
   <p class="over">Mes engagements</p>
@@ -962,7 +963,7 @@ function pageVendre(cfg) {
   <div class="btns" style="margin-top:32px"><a class="btn" href="${RDV(cfg)}"${rdvAttrs(cfg)}>Réserver un appel</a></div>
 </div></section>
 
-${bandePhoto("", "escalier", "Chaque propriété mérite d'être vue sous son meilleur jour.", "Obtenir mon évaluation", "evaluation.html")}
+${bandePhoto("", "erables-salon", "Chaque propriété mérite d'être vue sous son meilleur jour.", "Obtenir mon évaluation", "evaluation.html")}
 
 ${temoignages()}
 ${faqSection(faq, "Les questions <em>qu'on me pose souvent.</em>", "var(--warm)")}
@@ -985,7 +986,7 @@ function pageAcheter(cfg) {
   </div>
 </div></section>
 
-${bandePhoto("", "salle-a-manger", "Trouver la bonne propriété, et savoir exactement ce que vous achetez.", "Commencer ma recherche", "#recherche")}
+${bandePhoto("", "erables-salle-a-manger", "Trouver la bonne propriété, et savoir exactement ce que vous achetez.", "Commencer ma recherche", "#recherche")}
 
 <section id="recherche"><div class="wrap">
   <div class="entete-rech"><p class="over">Votre recherche</p><h2>Dites-moi <em>ce que vous cherchez.</em></h2><p class="lead">Quelques questions, et je commence à chercher pour vous. Je vous avise dès qu'une propriété correspond, souvent avant qu'elle soit affichée partout.</p></div>
