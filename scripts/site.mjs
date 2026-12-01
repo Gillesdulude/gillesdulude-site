@@ -1193,7 +1193,7 @@ function pageProprietes(cfg, listings) {
   <div class="coeur-txt">
     <p class="coeur-tag">Vous ne trouvez pas ce que vous cherchez ?</p>
     <h2>Votre coup de cœur n'est peut-être <em>pas encore affiché.</em></h2>
-    <p class="lead">Dites-moi ce qui vous ferait craquer. Je vous écris dès qu'une propriété comme celle-là arrive sur le marché, souvent avant tout le monde.</p>
+    <p class="lead">Dites-moi ce que vous recherchez. Je vous avise dès qu'une propriété qui correspond à vos critères arrive sur le marché, souvent avant tout le monde.</p>
     <a class="btn" href="contact.html?sujet=achat">M'aviser en premier</a>
   </div>
 </div></section>

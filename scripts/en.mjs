@@ -242,7 +242,7 @@ export const T = {
   "Je peux vous aviser dès qu'une propriété correspondant à vos critères arrive sur le marché.": "I can let you know as soon as a property matching your criteria comes on the market.",
   "Avisez-moi": "Notify me",
   "Votre coup de cœur n'est peut-être": "Your dream home may", "pas encore affiché.": "not be listed yet.",
-  "Dites-moi ce qui vous ferait craquer. Je vous écris dès qu'une propriété comme celle-là arrive sur le marché, souvent avant tout le monde.": "Tell me what would make you fall in love. I’ll write to you as soon as a property like that comes on the market, often before anyone else.",
+  "Dites-moi ce que vous recherchez. Je vous avise dès qu'une propriété qui correspond à vos critères arrive sur le marché, souvent avant tout le monde.": "Tell me what you’re looking for. I’ll let you know as soon as a property matching your criteria comes on the market, often before anyone else.",
   "M'aviser en premier": "Be the first to know",
   "Maison de campagne illuminée à la tombée du jour": "Country house glowing at dusk",
   "Les inscriptions en vigueur de Gilles Jr. Dulude, courtier immobilier résidentiel et commercial : maisons, condos, plex et terrains sur la Rive-Sud de Montréal.": "Current listings from Gilles Jr. Dulude, residential and commercial real estate broker: houses, condos, plexes and land on Montreal’s South Shore.",
