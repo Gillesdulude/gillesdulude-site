@@ -103,24 +103,24 @@ export function piedDePage(cfg, P = "", { horizon = false } = {}) {
   const c = cfg.courtier, r = cfg.reseaux || {};
   const tel = c.telephone || "", telHref = "tel:" + tel.replace(/[^\d+]/g, "");
   const socs = [r.facebook ? `<li><a class="soc" href="${esc(r.facebook)}" target="_blank" rel="noopener">${ICO_FB}Facebook</a></li>` : "", r.instagram ? `<li><a class="soc" href="${esc(r.instagram)}" target="_blank" rel="noopener">${ICO_IG}Instagram</a></li>` : ""].join("");
-  return `<footer class="pied">${motifGD("pied-motif")}
+  return `<footer class="pied"><div class="pied-haut">${motifGD("pied-motif")}
   <div class="wrap">
     <div><div class="logos"><img src="${P}assets/logo-h-light.png" alt="Gilles Jr. Dulude"><span class="sep"></span><img src="${P}assets/rlp-mono.png" alt="Royal LePage Distinction"></div><p>Courtier immobilier résidentiel et commercial. Rive-Sud de Montréal.</p></div>
     <div><h4>Navigation</h4><ul><li><a href="${P}index.html">Accueil</a></li><li><a href="${P}vendre.html">Vendre</a></li><li><a href="${P}acheter.html">Acheter</a></li><li><a href="${P}investir.html">Investir</a></li><li><a href="${P}marche.html">Marché</a></li><li><a href="${P}blogue.html">Blogue</a></li><li><a href="${P}proprietes.html">Propriétés</a></li></ul></div>
     <div><h4>Découvrir</h4><ul><li><a href="${P}evaluation.html">Évaluation gratuite</a></li><li><a href="${P}a-propos.html">À propos</a></li><li><a href="${P}contact.html">Contact</a></li></ul></div>
     <div><h4>Me joindre</h4><ul><li><a href="${telHref}">${esc(tel)}</a></li><li><a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a></li></ul>${socs ? `<h4 style="margin-top:28px">Suivez-moi</h4><ul>${socs}</ul>` : ""}</div>
     <div><h4>Agence</h4><ul><li>Royal LePage Distinction</li><li>559, rue Pierre-Caisse</li><li>Saint-Jean-sur-Richelieu (Québec)&nbsp;J3A&nbsp;1P1</li></ul></div>
-  </div>
+  </div></div>
   <div class="bas"><div class="wrap"><span>© ${new Date().getFullYear()} Gilles Jr. Dulude, courtier immobilier résidentiel et commercial. Royal LePage Distinction, agence immobilière.</span><a href="${P}confidentialite.html">Politique de confidentialité</a></div></div>
 </footer>`;
 }
 export const PIED_CSS = `${PHOTO_CSS}${MOTION_CSS}
-footer.pied .pied-motif{position:absolute;right:-140px;bottom:-220px;width:620px;height:auto;aspect-ratio:1;opacity:.07;pointer-events:none;z-index:0}footer.pied>*:not(.pied-motif){position:relative;z-index:1}footer.pied .pied-motif+.wrap{border-top:0}
-@media (max-width:860px){footer.pied .pied-motif{width:380px;right:-120px;bottom:-120px}}
+.pied-haut{position:relative;overflow:hidden}.pied-haut>.wrap{position:relative;z-index:1}footer.pied .pied-motif{position:absolute;right:-140px;bottom:-160px;width:620px;height:auto;aspect-ratio:1;opacity:.07;pointer-events:none;z-index:0}footer.pied>*:not(.pied-motif){position:relative;z-index:1}footer.pied .pied-motif+.wrap{border-top:0}
+@media (max-width:860px){footer.pied .pied-motif{width:380px;right:-120px;bottom:-80px}}
 footer.pied{position:relative;overflow:hidden;background:#130F0C;color:rgba(249,246,244,.7);font-size:14px;padding:0}
 footer.pied .horizon{max-width:1240px;margin:0 auto;padding:56px 40px 0}footer.pied .horizon svg,.e .horizon svg{display:block;width:100%;height:150px}
 footer.pied .horizon .plex,.e .horizon .plex{fill:none;stroke:rgba(249,246,244,.42);stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
-footer.pied>.wrap{display:grid;grid-template-columns:1.75fr .75fr .9fr 1fr 1fr;column-gap:48px;gap:40px;padding-top:60px;padding-bottom:40px;border-top:1px solid rgba(249,246,244,.14)}
+footer.pied .pied-haut>.wrap{display:grid;grid-template-columns:1.75fr .75fr .9fr 1fr 1fr;column-gap:48px;gap:40px;padding-top:60px;padding-bottom:40px;border-top:1px solid rgba(249,246,244,.14)}
 footer.pied a{color:rgba(249,246,244,.7);text-decoration:none}footer.pied a:hover{color:#F9F6F4}
 footer.pied h4{font-family:Gantari,system-ui,sans-serif;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(249,246,244,.5);margin:0 0 16px}
 footer.pied ul{margin:0;padding:0}footer.pied li{list-style:none;margin-bottom:8px;padding:0}
@@ -131,8 +131,8 @@ footer.pied .logos .sep{width:1px;height:26px;background:rgba(249,246,244,.25)}
 footer.pied .soc{display:inline-flex;align-items:center;gap:10px}
 footer.pied .bas{border-top:1px solid rgba(249,246,244,.14);padding:22px 0;font-size:12px}
 footer.pied .bas .wrap{display:flex;justify-content:space-between;gap:20px}
-@media (max-width:980px){footer.pied>.wrap{grid-template-columns:1fr 1fr}footer.pied>.wrap>div:first-child{grid-column:1/-1}}
-@media (max-width:640px){footer.pied>.wrap{grid-template-columns:1fr}footer.pied .bas .wrap{flex-direction:column;gap:6px}}`;
+@media (max-width:980px){footer.pied .pied-haut>.wrap{grid-template-columns:1fr 1fr}footer.pied .pied-haut>.wrap>div:first-child{grid-column:1/-1}}
+@media (max-width:640px){footer.pied .pied-haut>.wrap{grid-template-columns:1fr}footer.pied .bas .wrap{flex-direction:column;gap:6px}}`;
 
 export function pageEssai(cfg, listings, { avis = [], prixRLP = [], rdv = "#", rdvAttrs = "", haut = "", cssAncien = "", avisUrl = "#", boucles = "", chat = "", P = "../", tete = "", essai = true } = {}) {
   const c = cfg.courtier, m = cfg.marche || {};
