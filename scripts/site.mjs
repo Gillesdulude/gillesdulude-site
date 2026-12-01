@@ -4,6 +4,7 @@
 import { T, R, JS } from "./en.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { pageEssai, piedDePage, PIED_CSS, bandePhoto, trioPhotos, CARROUSEL_JS } from "./essai.mjs";
+import { motifGD } from "./motif.mjs";
 import { ARTICLES, LIENS_RLP, TEXTES as TEXTES_BLOGUE, ARTICLES_RLP, TEXTES_RLP } from "./blogue.mjs";
 const norm = (s) => String(s).replace(/&nbsp;|\u00a0|\u202f/g, " ").replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -193,10 +194,26 @@ section{padding:96px 0}
 .dark .btn.ghost{background:transparent;color:var(--bc)}.dark .btn.ghost:hover{background:var(--bc);color:var(--nb)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
+
+/* Section coup de cœur (propriétés) */
+section.coeur{background:#F3EEE6;padding:110px 0}
+.coeur-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.coeur-photo{margin:0;clip-path:inset(0 round 999px 999px 0 0);overflow:hidden;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center;background:#E4DCD0}
+.coeur-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s ease}
+.coeur:hover .coeur-photo img{transform:scale(1.04)}
+.coeur-tag{display:block;text-wrap:balance;font:600 12px/1.4 Gantari,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6B48;margin:0 0 20px}
+.coeur-txt h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0 0 22px;color:#130F0C;text-wrap:balance}
+.coeur-txt h2 em{font-style:italic;color:#8A6B48}
+.coeur-tag svg{display:inline-block;vertical-align:-3px;margin-right:10px}.coeur-txt .lead{max-width:520px;color:#55504a;margin:0 0 32px}
+@media (max-width:860px){section.coeur{padding:70px 0}.coeur-g{grid-template-columns:1fr;gap:36px}.coeur-photo{max-width:300px}.coeur-txt{text-align:center}.coeur-txt .lead{margin-left:auto;margin-right:auto}}
 /* En-tête */
 .top{position:sticky;top:0;z-index:20;background:rgba(19,15,12,.97);color:var(--bc);border-bottom:1px solid rgba(249,246,244,.1)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .top .logo img{height:38px;width:auto}
+.top .logo{position:relative;display:inline-block;line-height:0}
+.top .logo::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/assets/logo-h-light.png) center/100% 100% no-repeat;mask:url(/assets/logo-h-light.png) center/100% 100% no-repeat;background:linear-gradient(110deg,rgba(214,176,108,0) 42%,rgba(226,190,124,.9) 48%,#FFF4DC 50%,rgba(226,190,124,.9) 52%,rgba(214,176,108,0) 58%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:lueur 8s ease-in-out 1.5s infinite}
+@keyframes lueur{0%{background-position:100% 0}28%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.top .logo::after{animation:none;display:none}}
 .menu{display:flex;gap:28px;align-items:center}
 .menu a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d9d4cb;padding:6px 0;border-bottom:1px solid transparent}
 .menu a:hover,.menu a[aria-current]{color:var(--bc);border-color:var(--be)}
@@ -221,7 +238,7 @@ section{padding:96px 0}
 .hero .photo{align-self:end;position:relative}
 .hero .photo.detoure img{mask-image:linear-gradient(to bottom,#000 85%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);max-height:640px;width:auto;margin:0 auto}
 .hero .photo img{width:100%;height:auto;mask-image:radial-gradient(ellipse 62% 75% at 50% 42%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 62% 75% at 50% 42%,#000 55%,transparent 100%)}
-.motif{position:absolute;z-index:1;opacity:.13;pointer-events:none;width:720px;right:-160px;top:-90px}
+.motif{position:absolute;z-index:1;opacity:.13;pointer-events:none;width:720px;height:auto;aspect-ratio:1;right:-160px;top:-90px}
 .hero.small .wrap{grid-template-columns:1fr;min-height:0;padding:96px 24px 80px}
 .hero.small .txt{padding:0}
 @media (max-width:860px){
@@ -752,7 +769,7 @@ const ICON = {
 };
 
 const pageHero = (over, titre, texte) => `<section class="hero dark b page">
-  <img class="motif" src="assets/motif-contour.png" alt="">
+  ${motifGD("motif")}
   <div class="wrap">
     <div class="txt"><p class="over">${over}</p><h1>${titre}</h1><p class="lead">${texte}</p></div>
   </div>
@@ -824,7 +841,7 @@ function pageAccueil(cfg, listings) {
   return head(cfg, `${c.nom} | Courtier immobilier résidentiel et commercial, Rive-Sud de Montréal`, "Gilles Jr. Dulude, courtier immobilier résidentiel et commercial chez Royal LePage Distinction, sur la Rive-Sud. Vendre, acheter ou investir, accompagné par un ancien entrepreneur en construction.") +
     header(cfg, "index.html") + `
 <section class="hero dark b">
-  <img class="motif" src="assets/motif-contour.png" alt="">
+  ${motifGD("motif")}
   <div class="wrap">
     <div class="txt">
       <p class="over">Courtier immobilier · Rive-Sud</p>
@@ -1169,7 +1186,15 @@ function pageProprietes(cfg, listings) {
   <div class="wrap"><p class="note" id="maj" style="margin-top:40px"></p></div>
 </section>
 <dialog id="dlg" aria-label="Fiche de la propriété"></dialog>
-${band("Vous ne trouvez pas ce que vous cherchez ?", "Je peux vous aviser dès qu'une propriété correspondant à vos critères arrive sur le marché.", "Avisez-moi", "contact.html?sujet=achat")}
+<section class="coeur"><div class="wrap coeur-g">
+  <figure class="coeur-photo"><img src="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1000&q=80 1000w" sizes="(max-width:860px) 300px, 440px" alt="Maison de campagne illuminée à la tombée du jour" loading="lazy"></figure>
+  <div class="coeur-txt">
+    <p class="coeur-tag"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Vous ne trouvez pas ce que vous cherchez ?</p>
+    <h2>Votre coup de cœur n'est peut-être <em>pas encore affiché.</em></h2>
+    <p class="lead">Dites-moi ce qui vous ferait craquer. Je vous écris dès qu'une propriété comme celle-là arrive sur le marché, souvent avant tout le monde.</p>
+    <a class="btn" href="contact.html?sujet=achat">M'aviser en premier</a>
+  </div>
+</div></section>
 ${dataTag({ listings, courtier: { nom: c.nom, titre: c.titre, telephone: c.telephone, courriel: c.courriel }, ava: cfg.ava?.webhook || "", majLe: new Date().toISOString() })}
 <script>${CARDS_JS}
 (()=>{
