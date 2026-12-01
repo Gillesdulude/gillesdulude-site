@@ -196,16 +196,18 @@ section{padding:96px 0}
 
 
 /* Section coup de cœur (propriétés) */
-section.coeur{background:#F3EEE6;padding:110px 0}
-.coeur-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
-.coeur-photo{margin:0;clip-path:inset(0 round 999px 999px 0 0);overflow:hidden;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center;background:#E4DCD0}
-.coeur-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.6s ease}
-.coeur:hover .coeur-photo img{transform:scale(1.04)}
-.coeur-tag{display:block;text-wrap:balance;font:600 12px/1.4 Gantari,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6B48;margin:0 0 20px}
-.coeur-txt h2{font-size:clamp(34px,3.6vw,52px);line-height:1.08;margin:0 0 22px;color:#130F0C;text-wrap:balance}
-.coeur-txt h2 em{font-style:italic;color:#8A6B48}
-.coeur-tag svg{display:inline-block;vertical-align:-3px;margin-right:10px}.coeur-txt .lead{max-width:520px;color:#55504a;margin:0 0 32px}
-@media (max-width:860px){section.coeur{padding:70px 0}.coeur-g{grid-template-columns:1fr;gap:36px}.coeur-photo{max-width:300px}.coeur-txt{text-align:center}.coeur-txt .lead{margin-left:auto;margin-right:auto}}
+section.coeur{background:#EFEBE6;padding:0}
+.coeur-g{display:grid;grid-template-columns:1fr 1fr;min-height:640px;max-width:none;padding:0}
+.coeur-photo{margin:0;position:relative;overflow:hidden;min-height:100%}
+.coeur-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;transition:transform 1.8s ease}
+.coeur:hover .coeur-photo img{transform:scale(1.03)}
+.coeur-txt{display:flex;flex-direction:column;justify-content:center;padding:96px clamp(40px,7vw,120px)}
+.coeur-tag{display:flex;align-items:center;gap:16px;font:500 12px/1.4 Gantari,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6E6862;margin:0 0 28px}
+.coeur-tag::before{content:"";width:48px;height:1px;background:currentColor}
+.coeur-txt h2{font-size:clamp(32px,3.2vw,48px);line-height:1.08;margin:0 0 26px;color:#130F0C;max-width:560px;text-wrap:balance}
+.coeur-txt .lead{max-width:460px;color:#55504a;margin:0 0 40px}
+.coeur-txt .btn{align-self:flex-start}
+@media (max-width:860px){.coeur-g{grid-template-columns:1fr;min-height:0}.coeur-photo{aspect-ratio:4/3}.coeur-txt{padding:56px 24px 72px}}
 /* En-tête */
 .top{position:sticky;top:0;z-index:20;background:rgba(19,15,12,.97);color:var(--bc);border-bottom:1px solid rgba(249,246,244,.1)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
@@ -1186,10 +1188,10 @@ function pageProprietes(cfg, listings) {
   <div class="wrap"><p class="note" id="maj" style="margin-top:40px"></p></div>
 </section>
 <dialog id="dlg" aria-label="Fiche de la propriété"></dialog>
-<section class="coeur"><div class="wrap coeur-g">
-  <figure class="coeur-photo"><img src="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1000&q=80" srcset="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1000&q=80 1000w" sizes="(max-width:860px) 300px, 440px" alt="Maison de campagne illuminée à la tombée du jour" loading="lazy"></figure>
+<section class="coeur"><div class="coeur-g">
+  <figure class="coeur-photo"><img src="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1600&q=80" srcset="https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=700&q=80 700w, https://images.unsplash.com/photo-1721149122657-7b5440f39160?auto=format&fit=crop&w=1600&q=80 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="Maison de campagne illuminée à la tombée du jour" loading="lazy"></figure>
   <div class="coeur-txt">
-    <p class="coeur-tag"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Vous ne trouvez pas ce que vous cherchez ?</p>
+    <p class="coeur-tag">Vous ne trouvez pas ce que vous cherchez ?</p>
     <h2>Votre coup de cœur n'est peut-être <em>pas encore affiché.</em></h2>
     <p class="lead">Dites-moi ce qui vous ferait craquer. Je vous écris dès qu'une propriété comme celle-là arrive sur le marché, souvent avant tout le monde.</p>
     <a class="btn" href="contact.html?sujet=achat">M'aviser en premier</a>
