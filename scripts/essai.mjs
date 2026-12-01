@@ -1,4 +1,4 @@
-import { motifGD } from "./motif.mjs";
+import { motifGD, MOTION_CSS, MOTION_JS } from "./motif.mjs";
 // Page d'accueil d'essai : nouveau style « architecture, haut de gamme ».
 // Publiée à /essai/ seulement, pour comparer avec le site actuel. Non indexée par Google.
 
@@ -114,7 +114,7 @@ export function piedDePage(cfg, P = "", { horizon = false } = {}) {
   <div class="bas"><div class="wrap"><span>© ${new Date().getFullYear()} Gilles Jr. Dulude, courtier immobilier résidentiel et commercial. Royal LePage Distinction, agence immobilière.</span><a href="${P}confidentialite.html">Politique de confidentialité</a></div></div>
 </footer>`;
 }
-export const PIED_CSS = `${PHOTO_CSS}
+export const PIED_CSS = `${PHOTO_CSS}${MOTION_CSS}
 footer.pied .pied-motif{position:absolute;right:-140px;bottom:-220px;width:620px;height:auto;aspect-ratio:1;opacity:.07;pointer-events:none;z-index:0}footer.pied>*:not(.pied-motif){position:relative;z-index:1}footer.pied .pied-motif+.wrap{border-top:0}
 @media (max-width:860px){footer.pied .pied-motif{width:380px;right:-120px;bottom:-120px}}
 footer.pied{position:relative;overflow:hidden;background:#130F0C;color:rgba(249,246,244,.7);font-size:14px;padding:0}
@@ -410,7 +410,7 @@ ${piedDePage(cfg, P)}
 ${boucles}
 ${chat}
 </div>
-
+${MOTION_JS}
 
 </body>
 </html>`;

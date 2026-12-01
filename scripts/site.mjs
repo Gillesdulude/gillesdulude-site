@@ -4,7 +4,7 @@
 import { T, R, JS } from "./en.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { pageEssai, piedDePage, PIED_CSS, bandePhoto, trioPhotos, CARROUSEL_JS } from "./essai.mjs";
-import { motifGD } from "./motif.mjs";
+import { motifGD, MOTION_JS } from "./motif.mjs";
 import { ARTICLES, LIENS_RLP, TEXTES as TEXTES_BLOGUE, ARTICLES_RLP, TEXTES_RLP } from "./blogue.mjs";
 const norm = (s) => String(s).replace(/&nbsp;|\u00a0|\u202f/g, " ").replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -213,9 +213,6 @@ section.coeur{background:#EFEBE6;padding:0}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .top .logo img{height:38px;width:auto}
 .top .logo{position:relative;display:inline-block;line-height:0}
-.top .logo::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/assets/logo-h-light.png) center/100% 100% no-repeat;mask:url(/assets/logo-h-light.png) center/100% 100% no-repeat;background:linear-gradient(110deg,rgba(214,176,108,0) 42%,rgba(226,190,124,.9) 48%,#FFF4DC 50%,rgba(226,190,124,.9) 52%,rgba(214,176,108,0) 58%) no-repeat;background-size:300% 100%;background-position:100% 0;animation:lueur 8s ease-in-out 1.5s infinite}
-@keyframes lueur{0%{background-position:100% 0}28%,100%{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){.top .logo::after{animation:none;display:none}}
 .menu{display:flex;gap:28px;align-items:center}
 .menu a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d9d4cb;padding:6px 0;border-bottom:1px solid transparent}
 .menu a:hover,.menu a[aria-current]{color:var(--bc);border-color:var(--be)}
@@ -723,7 +720,7 @@ d.addEventListener("click",e=>{if(e.target===d)d.close()})})();</script>
   return modal + chat + BOUCLES_JS + ANTI_ROBOT_JS + piedDePage(cfg, "", { horizon: true });
 }
 
-const end = `</body></html>`;
+const end = `${MOTION_JS}</body></html>`;
 
 // ---------- Fragments partagés ----------
 
