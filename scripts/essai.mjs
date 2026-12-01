@@ -400,7 +400,7 @@ ${avis1.length ? `<section class="sec"><div class="wrap">
   <div class="avis-carrousel" data-carrousel>${avis1.map((a, i) => `<figure${i ? " hidden" : ""}><div class="et">★★★★★</div><blockquote>« ${esc(a[0])} »</blockquote><figcaption>${esc(a[1])} · Avis Google</figcaption></figure>`).join("")}<nav><button type="button" data-prec aria-label="Avis précédent">←</button><span data-pos>1 / ${avis1.length}</span><button type="button" data-suiv aria-label="Avis suivant">→</button></nav></div>${CARROUSEL_JS}
 </div></section>` : ""}
 
-<section class="bande-photo bande-fin"><img class="bp-img" src="${P}assets/photos/salon-lumineux.jpg" srcset="${P}assets/photos/salon-lumineux-m.jpg 900w, ${P}assets/photos/salon-lumineux.jpg 2200w" sizes="100vw" alt="" loading="lazy"><div class="bp-voile"></div><div class="bp-txt">
+<section class="bande-photo bande-fin"><img class="bp-img" src="${P}assets/photos/erables-salon-2.jpg" srcset="${P}assets/photos/erables-salon-2-m.jpg 900w, ${P}assets/photos/erables-salon-2.jpg 2200w" sizes="100vw" alt="" loading="lazy"><div class="bp-voile"></div><div class="bp-txt">
   <p class="tag">Prochaine étape</p>
   <p class="bp-phrase">Votre prochain chapitre commence ici.</p>
   <div class="btns"><a class="btn plein" href="${esc(rdv)}"${rdvAttrs}>Réserver un appel <span class="fl">→</span></a><a class="btn trait" href="${telHref}">${esc(tel)}</a></div>
