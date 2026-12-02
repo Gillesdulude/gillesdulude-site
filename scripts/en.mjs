@@ -353,7 +353,7 @@ export const JS = [
   ['placeholder="Prénom"', 'placeholder="First name"'], ['placeholder="Nom"', 'placeholder="Last name"'],
   ['placeholder="Courriel"', 'placeholder="Email"'], ['placeholder="Téléphone"', 'placeholder="Phone"'],
   ["Merci! J'analyse vos critères et je vous reviens rapidement avec les occasions qui correspondent.", "Thank you! I’m reviewing your criteria and will get back to you quickly with matching opportunities."],
-  ["Merci! Je regarde ce qui correspond à votre recherche et je vous reviens rapidement.", "Thank you! I’m looking at what matches your search and will get back to you quickly."],
+  ["Merci! Gilles va vous contacter sous peu pour établir votre recherche avec vous.", "Thank you! Gilles will contact you shortly to set up your search with you."],
   ["Merci! Je prépare votre évaluation et je vous reviens rapidement.", "Thank you! I’m preparing your evaluation and will get back to you quickly."],
   ["Merci! Vous recevrez les prochaines statistiques de votre secteur par courriel.", "Thank you! You’ll receive the next statistics for your area by email."],
   ["Merci ! Votre message est bien envoyé. Je vous réponds rapidement.", "Thank you! Your message has been sent. I’ll get back to you quickly."],

@@ -283,5 +283,5 @@ export const TEXTES_RLP = [
   ["Lire le résumé", "Read the summary"],
   ["Un article du blogue de Royal LePage", "An article from the Royal LePage blog"],
   ["Ce texte est un court résumé. L'article complet, avec tous les détails et les chiffres, est sur le blogue de Royal LePage.", "This is a short summary. The full article, with all the details and figures, is on the Royal LePage blog."],
-  ["Des articles choisis sur le blogue de Royal LePage pour vendre, acheter et prendre soin de votre propriété, présentés par Gilles Jr. Dulude, courtier sur la Rive-Sud.", "Articles selected from the Royal LePage blog to help you sell, buy and take care of your property, presented by Gilles Jr. Dulude, South Shore broker."],
+  ["Conseils immobiliers pour vendre, acheter et prendre soin de votre propriété, par Gilles Jr. Dulude, courtier sur la Rive-Sud.", "Real estate advice to help you sell, buy and take care of your property, by Gilles Jr. Dulude, South Shore broker."],
 ];

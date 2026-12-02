@@ -770,7 +770,7 @@ const ICON = {
 const pageHero = (over, titre, texte) => `<section class="hero dark b page">
   ${motifGD("motif")}
   <div class="wrap">
-    <div class="txt"><p class="over">${over}</p><h1>${titre}</h1><p class="lead">${texte}</p></div>
+    <div class="txt"><p class="over">${over}</p><h1>${titre}</h1>${texte ? `<p class="lead">${texte}</p>` : ""}</div>
   </div>
 </section>`;
 
@@ -1032,7 +1032,7 @@ ${bandePhoto("", "erables-salle-a-manger", "Trouver la bonne propriété, et sav
    const resume="Recherche acheteur : "+d.type+" | Budget : "+d.budget+" | Secteurs : "+d.secteurs+" | Chambres : "+d.chambres+(ess?" | Essentiels : "+ess:"")+" | Achat : "+d.echeance+" | Financement : "+d.preapprobation+" | Propriété à vendre : "+d.avendre+(d.autre?" | "+d.autre:"");
    const o={prenom:d.prenom,nomfamille:d.nomfamille,nom:d.prenom+" "+d.nomfamille,courriel:d.courriel,telephone:d.telephone,type_propriete:d.type,budget:d.budget,secteurs:d.secteurs,chambres:d.chambres,essentiels:ess,echeance:d.echeance,preapprobation:d.preapprobation,propriete_a_vendre:d.avendre,autre:d.autre||"",message:resume,demande:"recherche acheteur",tag:"acheteur - site web",source:"site web gillesdulude.com",consentement:true};
    const k=document.getElementById("rechok");
-   if(AVA){fetch(AVA+(AVA.includes("?")?"&":"?")+new URLSearchParams(o),{mode:"no-cors"}).then(()=>{k.textContent="Merci! Je regarde ce qui correspond à votre recherche et je vous reviens rapidement.";k.style.display="block";f.reset()});return}
+   if(AVA){fetch(AVA+(AVA.includes("?")?"&":"?")+new URLSearchParams(o),{mode:"no-cors"}).then(()=>{k.textContent="Merci! Gilles va vous contacter sous peu pour établir votre recherche avec vous.";k.style.display="block";f.reset()});return}
    location.href="mailto:info@gillesdulude.com,gilles@gillesdulude.com?subject="+encodeURIComponent("Recherche acheteur : "+d.prenom+" "+d.nomfamille)+"&body="+encodeURIComponent(d.prenom+" "+d.nomfamille+" "+d.courriel+" "+d.telephone+" | "+resume)});})();</script>
 </div></section>
 
@@ -1191,7 +1191,7 @@ function pageProprietes(cfg, listings) {
     <p class="coeur-tag">Vous ne trouvez pas ce que vous cherchez ?</p>
     <h2>Votre coup de cœur n'est peut-être <em>pas encore affiché.</em></h2>
     <p class="lead">Dites-moi ce que vous recherchez. Je vous avise dès qu'une propriété qui correspond à vos critères arrive sur le marché, souvent avant tout le monde.</p>
-    <a class="btn" href="contact.html?sujet=achat">M'aviser en premier</a>
+    <a class="btn" href="acheter.html#recherche">M'aviser en premier</a>
   </div>
 </div></section>
 ${dataTag({ listings, courtier: { nom: c.nom, titre: c.titre, telephone: c.telephone, courriel: c.courriel }, ava: cfg.ava?.webhook || "", majLe: new Date().toISOString() })}
@@ -1702,9 +1702,9 @@ ${autres.length ? `<section><div class="wrap"><p class="over">À lire aussi</p><
 const ARTICLES_PUBLIES = () => ARTICLES.filter((a) => a.publie).sort((x, y) => y.date.localeCompare(x.date));
 function pageBlogue(cfg) {
   const cartes = [...ARTICLES_PUBLIES().map(carteArticle), ...triRLP().map(carteRLP)].join("");
-  return head(cfg, "Blogue | Gilles Jr. Dulude, courtier immobilier résidentiel et commercial", "Des articles choisis sur le blogue de Royal LePage pour vendre, acheter et prendre soin de votre propriété, présentés par Gilles Jr. Dulude, courtier sur la Rive-Sud.", CSS_BLOGUE) +
+  return head(cfg, "Blogue | Gilles Jr. Dulude, courtier immobilier résidentiel et commercial", "Conseils immobiliers pour vendre, acheter et prendre soin de votre propriété, par Gilles Jr. Dulude, courtier sur la Rive-Sud.", CSS_BLOGUE) +
     header(cfg, "blogue.html") +
-    pageHero("Blogue", "Le blogue <em>immobilier.</em>", "Des articles choisis sur le blogue de Royal LePage pour vendre, acheter et prendre soin de votre propriété.") + `
+    pageHero("Blogue", "Le blogue <em>immobilier.</em>", "") + `
 <section><div class="wrap"><div class="blogue-grille" id="grille-blogue">${cartes}</div>
 <p class="plus-articles" style="margin-top:44px;text-align:center"><button type="button" class="btn ghost" id="plus-articles">Voir plus d'articles</button></p></div></section>
 <script>(()=>{const c=[...document.querySelectorAll("#grille-blogue>*")],b=document.getElementById("plus-articles");let n=9;
