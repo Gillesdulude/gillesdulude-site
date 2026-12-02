@@ -1326,6 +1326,29 @@ f.addEventListener("submit",e=>{
 }
 
 
+function pageApprobation(cfg) {
+  const HOOK = "https://services.leadconnectorhq.com/hooks/ILy8UOL6elLU6t3EBhkm/webhook-trigger/67e7b8fc-5a09-4d1c-b65b-c9495ef13dcc";
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Approbation d'un article | Gilles Jr. Dulude</title>
+<style>body{margin:0;background:#F9F6F4;font:16px/1.6 Arial,Helvetica,sans-serif;color:#130F0C}.c{max-width:560px;margin:0 auto;padding:40px 22px}.carte{background:#fff;padding:34px 28px}h1{font-size:24px;line-height:1.25;margin:6px 0 18px}.sur{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9E9993;margin:0}p{margin:0 0 16px}textarea{width:100%;box-sizing:border-box;min-height:200px;border:1px solid #CFC9C2;padding:14px;font:16px/1.5 Arial,sans-serif;margin:6px 0 18px}button{width:100%;border:0;background:#130F0C;color:#fff;padding:18px;font:bold 14px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}button.b{background:#fff;color:#130F0C;border:2px solid #130F0C;margin-top:12px}button:disabled{opacity:.5}.ok{display:none;background:#EAF3EA;padding:18px;margin-top:6px}.lien{display:block;text-align:center;margin-top:18px;color:#9E9993;font-size:14px}.logo{display:block;width:150px;margin:0 auto 26px}</style></head><body><div class="c">
+<img class="logo" src="assets/logo-h-dark.png" alt="Gilles Jr. Dulude" onerror="this.style.display='none'">
+<div class="carte"><p class="sur">Article de blogue</p><h1 id="t">Article</h1>
+<div id="vA"><p>Vous confirmez que l'article peut être publié tel quel sur le site ?</p><button id="bA">Oui, j'approuve l'article</button><button class="b" id="vers">Je veux plutôt des changements</button></div>
+<div id="vM"><p>Écrivez ce que vous voulez changer, ou ce que vous n'aimez pas. Vous pouvez aussi demander un tout autre sujet.</p><textarea id="m" placeholder="Ex. : changer le titre, enlever le 2e paragraphe, prendre une autre photo, écrire sur un autre sujet..."></textarea><button id="bM">Envoyer mes changements</button></div>
+<div class="ok" id="ok"></div></div>
+<a class="lien" href="index.html">gillesdulude.com</a></div>
+<script>(()=>{const q=new URLSearchParams(location.search),slug=(q.get("slug")||"").replace(/\\.html$/,""),act=q.get("a")||"approuver",HOOK=${JSON.stringify(HOOK)};
+const t=document.getElementById("t"),vA=document.getElementById("vA"),vM=document.getElementById("vM"),ok=document.getElementById("ok");
+t.textContent=q.get("t")||slug.replace(/^blogue-/,"").replace(/-/g," ");
+const voir=a=>{vA.style.display=a==="approuver"?"":"none";vM.style.display=a==="modifier"?"":"none"};voir(act);
+document.getElementById("vers").onclick=()=>voir("modifier");
+const envoyer=(objet,message,b,txt)=>{if(!slug){ok.textContent="Lien incomplet : le nom de l'article manque.";ok.style.display="block";return}b.disabled=true;
+ fetch(HOOK+"?"+new URLSearchParams({objet,message,slug,action:act}),{mode:"no-cors"}).then(()=>{vA.style.display="none";vM.style.display="none";ok.textContent=txt;ok.style.display="block"}).catch(()=>{b.disabled=false;ok.textContent="L'envoi n'a pas fonctionné. Réessayez dans un instant.";ok.style.display="block"})};
+document.getElementById("bA").onclick=e=>envoyer("APPROUVÉ "+slug,"J'approuve l'article tel quel.",e.target,"Merci, c'est approuvé. L'article sera publié automatiquement d'ici quelques heures (vérifications à 10 h 17 et 15 h 17).");
+document.getElementById("bM").onclick=e=>{const m=document.getElementById("m").value.trim();if(!m){document.getElementById("m").focus();return}
+ envoyer("MODIFIER "+slug,m.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\\n/g,"<br>"),e.target,"Merci, vos changements sont envoyés. Une nouvelle version vous sera envoyée par courriel pour approbation.")};})();</script>
+</body></html>`;
+}
+
 function pageConfidentialite(cfg) {
   const c = cfg.courtier;
   const courriel = esc(c.courriel), tel = esc(c.telephone);
@@ -1885,6 +1908,7 @@ function rendrePages(cfg, listings, banner) {
     "confidentialite.html": pageConfidentialite(cfg),
     "blogue.html": pageBlogue(cfg),
     "liens.html": pageLiens(cfg),
+    "approbation.html": pageApprobation(cfg),
   };
   for (const a of ARTICLES_RLP) pages[a.slug] = pageArticleRLP(cfg, a);
   for (const a of ARTICLES_PUBLIES()) pages[a.slug] = pageArticle(cfg, a);
