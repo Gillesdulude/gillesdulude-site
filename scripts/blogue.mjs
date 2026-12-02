@@ -93,6 +93,36 @@ export const ARTICLES = [
       ["lien", "Voir comment je vous accompagne en investissement", "investir.html"],
     ],
   },
+  {
+    slug: "blogue-vendre-petits-travaux.html",
+    date: "2026-11-19",
+    lecture: 5,
+    cat: ["Vendre", "Selling"],
+    titre: ["Vendre sa maison : 7 petits travaux qui font une grande différence", "Selling your home: 7 small jobs that make a big difference"],
+    resume: [
+      "Pas besoin de tout rénover avant de vendre. Voici les petits travaux qui font la plus grande différence.",
+      "No need to renovate everything before selling. Here are the small jobs that make the biggest difference.",
+    ],
+    blocs: [
+      ["p", "Quand on prépare une vente, on pense souvent qu'il faut refaire la cuisine ou la salle de bain. Dans la plupart des cas, ce n'est pas nécessaire. Ce sont les petits détails qui donnent une bonne première impression.", "When preparing a sale, people often think they need to redo the kitchen or the bathroom. In most cases, it isn’t necessary. It is the small details that make a good first impression."],
+      ["h2", "1. Désencombrer", "1. Declutter"],
+      ["p", "Moins d'objets, c'est des pièces qui paraissent plus grandes. On range les comptoirs, on vide un peu les garde-robes et on enlève les photos de famille.", "Fewer things means rooms that look bigger. Clear the counters, empty the closets a bit and take down family photos."],
+      ["h2", "2. Une couche de peinture", "2. A coat of paint"],
+      ["p", "Une couleur neutre et des murs propres, c'est l'investissement le plus rentable. Les acheteurs s'imaginent plus facilement chez eux.", "A neutral color and clean walls are the most profitable investment. Buyers can picture themselves at home more easily."],
+      ["h2", "3. Réparer les petites choses", "3. Fix the small things"],
+      ["p", "Une poignée brisée, un robinet qui coule ou une moulure décollée. Chaque petit défaut fait croire à l'acheteur que la maison a été négligée.", "A broken handle, a leaky faucet or a loose trim. Every small flaw makes the buyer think the house has been neglected."],
+      ["h2", "4. L'éclairage", "4. Lighting"],
+      ["p", "On remplace les ampoules brûlées, on choisit une lumière chaude et on ouvre les rideaux pour les visites. Une maison lumineuse paraît plus grande et plus accueillante.", "Replace burnt-out bulbs, choose a warm light and open the curtains for visits. A bright house looks bigger and more welcoming."],
+      ["h2", "5. L'entrée et la façade", "5. The entrance and the front"],
+      ["p", "C'est la première chose que l'acheteur voit, en photo comme en personne. Une porte propre, un balcon dégagé et un terrain entretenu font toute la différence.", "It is the first thing buyers see, in photos and in person. A clean door, a clear balcony and a well-kept yard make all the difference."],
+      ["h2", "6. Le grand ménage", "6. A deep clean"],
+      ["p", "Les fenêtres, les joints de céramique, les électroménagers. Une maison propre donne confiance.", "Windows, tile grout, appliances. A clean house builds trust."],
+      ["h2", "7. Les documents prêts", "7. Documents ready"],
+      ["p", "Un certificat de localisation à jour, les factures des travaux faits, les comptes de taxes et la déclaration du vendeur, qu'on remplit ensemble. Un dossier complet rassure l'acheteur et évite des délais.", "An up-to-date certificate of location, invoices for the work done, tax bills and the seller’s declaration, which we fill out together. A complete file reassures the buyer and avoids delays."],
+      ["p", "Ces petites attentions restent facultatives. Une propriété bien mise en valeur se vend aussi très bien telle qu'elle est.", "These small touches remain optional. A well-presented property also sells very well as it is."],
+      ["lien", "Obtenir une évaluation gratuite de ma propriété", "vendre.html"],
+    ],
+  },
 ];
 
 // Liens vers le blogue de Royal LePage (on ne copie pas leurs textes, on y renvoie)
