@@ -1349,6 +1349,29 @@ document.getElementById("bM").onclick=e=>{const m=document.getElementById("m").v
 </body></html>`;
 }
 
+// Page Noël (carte de Noël avec code QR) : hors menu. Pour ajouter la vidéo, mettre un lien MP4 ou YouTube dans NOEL_VIDEO.
+const NOEL_VIDEO = "";
+function pageNoel(cfg) {
+  const v = NOEL_VIDEO.trim();
+  let video = "";
+  const yt = v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (yt) video = `<div class="noel-video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0" title="Vidéo des Fêtes de Gilles Jr. Dulude" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  else if (v) video = `<div class="noel-video"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
+  const css = `<style>.noel{padding:90px 0 110px;text-align:center}.noel .wrap{max-width:760px}.noel .lead{max-width:560px;margin:0 auto 40px}.noel-video{position:relative;width:100%;aspect-ratio:16/9;background:#130F0C;margin:0 auto 44px}.noel-video iframe,.noel-video video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain;background:#130F0C}.noel-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}@media (max-width:860px){.noel{padding:60px 0 80px}.noel-btns .btn{width:100%;justify-content:center}}</style>`;
+  return head(cfg, "Joyeux temps des Fêtes! | Gilles Jr. Dulude", "Merci d'avoir scanné ma carte! Ma vidéo des Fêtes arrive très bientôt.", css).replace("<head>", '<head><meta name="robots" content="noindex">') +
+    header(cfg, "noel.html") +
+    pageHero("Temps des Fêtes", "Joyeux temps <em>des Fêtes!</em>", "") + `
+<section class="noel"><div class="wrap">
+  ${video}
+  <p class="lead">${v ? "Merci d'avoir scanné ma carte! Voici ma vidéo des Fêtes. Je vous souhaite un magnifique temps des Fêtes." : "Merci d'avoir scanné ma carte! Ma vidéo arrive très bientôt. Revenez la voir d'ici quelques jours."}</p>
+  <div class="noel-btns">
+    <a class="btn" href="https://www.facebook.com/GillesJrDulude/" target="_blank" rel="noopener">Suivez-moi sur Facebook</a>
+    <a class="btn ghost" href="https://www.instagram.com/gillesjrdulude/" target="_blank" rel="noopener">Suivez-moi sur Instagram</a>
+  </div>
+</div></section>
+` + footer(cfg) + end;
+}
+
 function pageConfidentialite(cfg) {
   const c = cfg.courtier;
   const courriel = esc(c.courriel), tel = esc(c.telephone);
@@ -1909,6 +1932,7 @@ function rendrePages(cfg, listings, banner) {
     "blogue.html": pageBlogue(cfg),
     "liens.html": pageLiens(cfg),
     "approbation.html": pageApprobation(cfg),
+    "noel.html": pageNoel(cfg),
   };
   for (const a of ARTICLES_RLP) pages[a.slug] = pageArticleRLP(cfg, a);
   for (const a of ARTICLES_PUBLIES()) pages[a.slug] = pageArticle(cfg, a);
