@@ -707,7 +707,7 @@ function suivezMoi(cfg) {
 </div></div></section>`;
 }
 
-function footer(cfg) {
+function footer(cfg, { sansClavardage = false } = {}) {
   const c = cfg.courtier;
   const modal = cfg.rendezVous ? `<dialog id="rdv" aria-label="Prendre rendez-vous" style="width:min(760px,96vw)"><button class="close" aria-label="Fermer" onclick="this.closest('dialog').close()">×</button><div class="rdv-tete"><p class="over">Prendre rendez-vous</p><h3>Choisissez le moment qui vous convient</h3><div id="rdvbox"></div></div></dialog>
 <script>(()=>{const d=document.getElementById("rdv"),box=document.getElementById("rdvbox");
@@ -716,7 +716,7 @@ if(!box.firstChild)box.innerHTML=${JSON.stringify(rdvFrame(cfg.rendezVous, 700))
 d.addEventListener("click",e=>{if(e.target===d)d.close()})})();</script>
 <script src="https://link.avaclient.com/js/form_embed.js" async></script>` : "";
   const y = new Date().getFullYear();
-  const chat = cfg.clavardage ? `<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="${esc(cfg.clavardage)}"></script>` : "";
+  const chat = cfg.clavardage && !sansClavardage ? `<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="${esc(cfg.clavardage)}"></script>` : "";
   return modal + chat + BOUCLES_JS + ANTI_ROBOT_JS + piedDePage(cfg, "", { horizon: true });
 }
 
@@ -1379,7 +1379,7 @@ x.onclick=()=>{vd.pause();fermer()};vd.addEventListener("ended",()=>{fermer();vd
     </div>
   </div>
 </div></section>
-` + footer(cfg) + end;
+` + footer(cfg, { sansClavardage: true }) + end;
 }
 
 function pageConfidentialite(cfg) {
