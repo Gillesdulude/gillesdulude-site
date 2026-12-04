@@ -1350,15 +1350,16 @@ document.getElementById("bM").onclick=e=>{const m=document.getElementById("m").v
 }
 
 // Page Noël (carte de Noël avec code QR) : hors menu. Pour ajouter la vidéo, mettre un lien MP4 ou YouTube dans NOEL_VIDEO.
-const NOEL_VIDEO = "";
+const NOEL_VIDEO = "assets/noel/video-fetes.mp4";
+const NOEL_POSTER = "assets/noel/video-fetes.jpg"; // image affichée avant la lecture (iPhone n'affiche rien sinon)
 function pageNoel(cfg) {
   const v = NOEL_VIDEO.trim();
   let video = "";
   const yt = v.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
   if (yt) video = `<div class="noel-video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0" title="Vidéo des Fêtes de Gilles Jr. Dulude" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
-  else if (v) video = `<div class="noel-video"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
+  else if (v) video = `<div class="noel-video"><video src="${esc(v)}"${NOEL_POSTER ? ` poster="${esc(NOEL_POSTER)}"` : ""} controls playsinline preload="metadata"></video></div>`;
   const css = `<style>.noel{padding:90px 0 110px;text-align:center}.noel .wrap{max-width:760px}.noel .lead{max-width:560px;margin:0 auto 40px}.noel-video{position:relative;width:100%;aspect-ratio:16/9;background:#130F0C;margin:0 auto 44px}.noel-video iframe,.noel-video video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain;background:#130F0C}.noel-suivre{margin:0 auto;max-width:620px}.noel-ey{display:flex;align-items:center;gap:18px;justify-content:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8A857D;margin-bottom:26px}.noel-ey::before,.noel-ey::after{content:"";height:1px;width:56px;background:#CFC8BA}.noel-va{display:flex;justify-content:center;align-items:center;gap:26px}.noel-va a{display:flex;align-items:center;gap:9px;color:var(--nb);text-decoration:none;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;padding-bottom:7px;border-bottom:1px solid rgba(19,15,12,.5);transition:opacity .3s,border-color .3s}.noel-va a svg{width:16px;height:16px}.noel-va a:hover{opacity:.6}.noel-va i{width:1px;height:20px;background:#CFC8BA}@media (max-width:860px){.noel{padding:60px 0 80px}.noel-va{gap:22px}}</style>`;
-  return head(cfg, "Joyeux temps des Fêtes! | Gilles Jr. Dulude", "Merci d'avoir scanné ma carte! Ma vidéo des Fêtes arrive très bientôt.", css).replace("<head>", '<head><meta name="robots" content="noindex">') +
+  return head(cfg, "Joyeux temps des Fêtes! | Gilles Jr. Dulude", v ? "Merci d'avoir scanné ma carte! Voici ma vidéo des Fêtes." : "Merci d'avoir scanné ma carte! Ma vidéo des Fêtes arrive très bientôt.", css).replace("<head>", '<head><meta name="robots" content="noindex">') +
     header(cfg, "noel.html") +
     pageHero("Temps des Fêtes", "Joyeux temps <em>des Fêtes!</em>", "") + `
 <section class="noel"><div class="wrap">
