@@ -17,13 +17,13 @@ const telHref = (t) => "tel:" + String(t || "").replace(/[^0-9+]/g, "");
 
 const PAGES = [
   { file: "index.html", nav: "Accueil" },
-  { file: "a-propos.html", nav: "À propos", haut: false },
   { file: "vendre.html", nav: "Vendre" },
   { file: "acheter.html", nav: "Acheter" },
   { file: "investir.html", nav: "Investir" },
   { file: "marche.html", nav: "Marché" },
   { file: "blogue.html", nav: "Blogue" },
   { file: "proprietes.html", nav: "Propriétés" },
+  { file: "a-propos.html", nav: "À propos" },
   { file: "contact.html", nav: "Contact" },
 ];
 
@@ -154,6 +154,12 @@ section.portrait p{color:#2A2622}
 section.portrait.noir{background:#0A0A0A}section.portrait.noir h2,section.portrait.noir .stats b{color:#F9F6F4}section.portrait.noir p,section.portrait.noir .stats span{color:rgba(249,246,244,.78)}section.portrait.noir .stats{border-color:rgba(249,246,244,.2)}section.portrait.noir .photo img{object-position:30% top}
 @media (max-width:860px){section.portrait .photo{position:relative;width:100%;height:440px}section.portrait .photo img{-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}section.portrait .wrap{grid-template-columns:1fr;min-height:0;padding-top:10px;padding-bottom:80px}section.portrait .wrap>div{grid-column:1}}
 
+.rappel-equipe .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.rappel-equipe h2{margin:0}
+.rappel-equipe ul{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid rgba(249,246,244,.6)}
+.rappel-equipe li{padding:13px 0;border-bottom:1px solid rgba(249,246,244,.18);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#F9F6F4}
+.rappel-equipe .btn.ghost{background:transparent;color:#F9F6F4;border-color:#F9F6F4}.rappel-equipe .btn.ghost:hover{background:#F9F6F4;color:#130F0C}
+@media (max-width:860px){.rappel-equipe .wrap{grid-template-columns:1fr;gap:28px}}
 .dark .equipe{border-top-color:rgba(249,246,244,.6)}.dark .equipe div{border-color:rgba(249,246,244,.18)}.dark .equipe p{color:rgba(249,246,244,.72)}.dark .equipe h3{color:#F9F6F4}
 .hero.light.small+section.portrait{padding-top:0!important}
 
@@ -906,6 +912,13 @@ ${band("Parlons de votre projet.", "Un appel de 15 minutes, sans engagement.", "
 ` + footer(cfg) + end;
 }
 
+// Rappel « Mon équipe » sur les pages Vendre, Acheter et Investir (renvoie à À propos#equipe)
+const EQUIPE_NOMS = ["Représentants hypothécaires", "Inspecteurs en bâtiment", "Notaires", "Service administratif", "Maintenance Solutions"];
+const rappelEquipe = () => `<section class="rappel-equipe dark"><div class="wrap">
+  <div><p class="over">Mon équipe</p><h2>Quand vous m'engagez, <em>c'est toute une équipe.</em></h2></div>
+  <div><ul>${EQUIPE_NOMS.map((n) => `<li>${n}</li>`).join("")}</ul><a class="btn ghost" href="a-propos.html#equipe">Découvrir mon équipe</a></div>
+</div></section>`;
+
 function pageAPropos(cfg) {
   return head(cfg, "À propos | Gilles Jr. Dulude, courtier immobilier résidentiel et commercial", "Ancien entrepreneur en construction devenu courtier immobilier résidentiel et commercial, Gilles Jr. Dulude accompagne les familles et les investisseurs de la Rive-Sud.") +
     header(cfg, "a-propos.html") +
@@ -982,6 +995,7 @@ function pageVendre(cfg) {
 
 ${bandePhoto("", "erables-salon", "Chaque propriété mérite d'être vue sous son meilleur jour.", "Obtenir mon évaluation", "evaluation.html")}
 
+${rappelEquipe()}
 ${temoignages()}
 ${faqSection(faq, "Les questions <em>qu'on me pose souvent.</em>", "var(--warm)")}
 
@@ -1058,6 +1072,7 @@ ${bandePhoto("", "erables-salle-a-manger", "Trouver la bonne propriété, et sav
 </div></section>
 
 ${cfg.marche ? `<section><div class="wrap"><p class="over">Le marché, ${esc((cfg.marche.moisTitre || cfg.marche.mois).toLowerCase())}</p><h2 style="margin-bottom:28px">Les chiffres <em>de la Rive-Sud.</em></h2>${marcheStats(cfg)}<div class="btns" style="margin-top:24px"><a class="btn ghost" href="investir.html#calculateur">Calculer le rendement d'un multilogement</a></div></div></section>` : ""}
+${rappelEquipe()}
 ${faqSection(faq, "Les questions <em>qu'on me pose souvent.</em>", "var(--warm)")}
 ${band("Vous cherchez votre prochaine propriété ?", "Dites-moi ce que vous cherchez, je m'occupe du reste.", "Réserver un appel", RDV(cfg), rdvAttrs(cfg))}
 ` + footer(cfg) + end;
@@ -1165,6 +1180,7 @@ f.addEventListener("input",calc);calc();})();</script>
   <div class="btns"><a class="btn" href="evaluation.html">Évaluer mon immeuble</a><a class="btn ghost" href="marche.html#stats">Recevoir les chiffres chaque mois</a></div>
 </div></div></section>
 
+${rappelEquipe()}
 ${faqSection(faq, "Les questions <em>des investisseurs.</em>", "var(--warm)")}
 ${band("Un immeuble en vue?", "Envoyez-moi l'annonce ou les chiffres. On regarde ensemble s'il est rentable, 15 minutes, sans engagement.", "Réserver un appel", RDV(cfg), rdvAttrs(cfg))}
 ` + footer(cfg) + end;

@@ -236,6 +236,11 @@ section{position:relative}
 .e .tout-grand a:hover{background:transparent;color:#130F0C}.e .tout-grand a:hover .mono{transform:translateX(6px)}
 @media (max-width:600px){.e .tout-grand a{width:100%;justify-content:center;padding:22px 20px;box-sizing:border-box}}
 .e .tout a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.e .equipe-acc .entete{margin-bottom:0}.e .eq-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.e .eq-liste li{padding:30px 24px 6px 0;border-right:1px solid var(--lineD);margin-right:24px;font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.e .eq-liste li:last-child{border-right:0;margin-right:0}
+.e .eq-liste .mono{display:block;font-size:12px;font-weight:400;color:rgba(249,246,244,.55);margin-bottom:12px}
+@media (max-width:900px){.e .eq-liste{grid-template-columns:1fr}.e .eq-liste li{display:flex;gap:18px;align-items:baseline;padding:16px 0;margin:0;border-right:0;border-bottom:1px solid var(--lineD);font-size:15px}.e .eq-liste .mono{margin:0}}
 .e /* Gilles */
 .gilles{background:var(--stone)}
 .e .gilles{padding:0;overflow:hidden}
@@ -390,6 +395,14 @@ ${rangs.length ? `<section class="sec fiche"><div class="wrap">
     <div class="distinctions">${prixRLP.slice(0, 3).map(([n, a]) => `<div><span>${esc(n)}</span><span class="mono">${esc(a)}</span></div>`).join("")}</div>
     <div class="tout" style="justify-content:flex-start;margin-top:28px"><a href="${P}a-propos.html">À propos de moi <span class="mono">→</span></a></div>
   </div>
+</div></section>
+
+<section class="sec fiche equipe-acc"><div class="wrap">
+  <div class="entete">
+    <div><p class="tag">Mon équipe</p><h2 class="cap">Quand vous m'engagez,<br>c'est toute une équipe.</h2></div>
+    <div class="ent-d"><p>Une équipe rodée, mise à l'épreuve au cours des dix dernières années, qui réunit tous les intervenants dont vous avez besoin.</p><a class="ent-lien" href="${P}a-propos.html#equipe">Découvrir mon équipe <span class="mono">→</span></a></div>
+  </div>
+  <ol class="eq-liste">${["Représentants hypothécaires", "Inspecteurs en bâtiment", "Notaires", "Service administratif", "Maintenance Solutions"].map((n, i) => `<li><span class="mono">0${i + 1}</span>${n}</li>`).join("")}</ol>
 </div></section>
 
 ${avis1.length ? `<section class="sec"><div class="wrap">
