@@ -4,6 +4,42 @@
 
 export const ARTICLES = [
   {
+    slug: "blogue-prix-de-depart.html",
+    publie: true,
+    photo: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=2000&q=80",
+    date: "2026-12-07",
+    lecture: 4,
+    cat: ["Vendre", "Selling"],
+    titre: ["Le prix de départ : la décision qui fait vendre votre maison", "Your starting price: the decision that sells your home"],
+    resume: [
+      "Les photos et le ménage comptent, mais c'est le prix de départ qui décide qui viendra visiter. Voici pourquoi un prix trop ambitieux coûte souvent cher, et comment je détermine le bon.",
+      "Photos and staging matter, but your starting price decides who comes to visit. Here’s why an overly ambitious price often costs more, and how I set the right one.",
+    ],
+    blocs: [
+      ["p", "Quand on prépare une vente, tout le monde parle des photos, du ménage et de la date de mise en marché. Pourtant, la décision qui pèse le plus sur le résultat, c'est le prix de départ. Je le vois à chaque dossier : un bon prix attire les acheteurs, un prix trop ambitieux les fait passer à la maison suivante.", "When you prepare a sale, everyone talks about photos, cleaning and the listing date. Yet the decision that weighs most on the result is the starting price. I see it in every file: a good price draws buyers in, an overly ambitious price sends them to the next house."],
+      ["h2", "Les premiers jours comptent plus que tout", "The first days matter more than anything"],
+      ["p", "Quand une propriété arrive sur le marché, les acheteurs actifs la voient tout de suite. Ce sont souvent les plus sérieux : ils cherchent depuis un moment, ils connaissent les prix du secteur et ils sont prêts à bouger. Si le prix leur semble juste, ils réservent une visite rapidement. S'il leur semble trop élevé, ils ne se déplacent même pas. Et ces acheteurs-là, on ne les revoit pas facilement.", "When a property hits the market, active buyers see it right away. They are often the most serious ones: they’ve been looking for a while, they know the prices in the area and they’re ready to move. If the price feels fair, they book a visit quickly. If it feels too high, they don’t even come. And those buyers are hard to win back."],
+      ["h2", "Pourquoi un prix trop élevé coûte cher", "Why a price that’s too high costs you"],
+      ["p", "Plusieurs vendeurs me disent : « On commence haut, on pourra toujours baisser. » Je comprends le raisonnement, mais il joue souvent contre eux. Une maison qui reste affichée longtemps finit par attirer les questions. Les acheteurs se demandent ce qui cloche. Quand la baisse de prix arrive enfin, ils la voient comme un signe de faiblesse et ils négocient encore plus fort.", "Many sellers tell me: “Let’s start high, we can always lower it.” I understand the reasoning, but it often works against them. A house that stays listed for a long time starts raising questions. Buyers wonder what’s wrong with it. When the price drop finally comes, they see it as a sign of weakness and negotiate even harder."],
+      ["p", "Au final, la maison se vend parfois moins cher que si elle avait été bien positionnée dès le départ. Le temps perdu, lui, ne revient pas.", "In the end, the house sometimes sells for less than if it had been well positioned from the start. And the lost time never comes back."],
+      ["h2", "Comment je détermine le bon prix", "How I set the right price"],
+      ["p", "Dans la Méthode 8V, c'est l'étape que j'appelle Valeur stratégique. Mais elle repose sur les deux premières : la Vérité brute et la Vision marché. Concrètement, voici ce que je regarde avec vous.", "In the 8V Method, this is the step I call Strategic Value. But it rests on the first two: the Raw Truth and the Market Vision. In practice, here’s what I look at with you."],
+      ["li", "Les ventes récentes comparables dans votre rue et votre quartier, pas seulement les prix affichés.", "Recent comparable sales on your street and in your neighbourhood, not just asking prices."],
+      ["li", "Les propriétés présentement en vente : ce sont elles que les acheteurs vont comparer à la vôtre.", "Properties currently for sale: these are the ones buyers will compare to yours."],
+      ["li", "Les forces et les faiblesses réelles de votre maison, dites franchement. Mes années comme menuisier et entrepreneur m'aident à voir ce qu'un acheteur va remarquer pendant la visite.", "The real strengths and weaknesses of your house, stated frankly. My years as a carpenter and contractor help me see what a buyer will notice during a visit."],
+      ["li", "Le profil des acheteurs actifs en ce moment pour ce type de propriété, que ce soit une famille qui cherche une unifamiliale ou un investisseur qui analyse un plex.", "The profile of the buyers active right now for this type of property, whether it’s a family looking for a single-family home or an investor analyzing a plex."],
+      ["h2", "Le bon prix crée de la demande", "The right price creates demand"],
+      ["p", "Un prix bien choisi ne veut pas dire un prix bas. Ça veut dire un prix qui donne envie aux bons acheteurs de visiter rapidement, et parfois en même temps. Quand plusieurs personnes s'intéressent à la même maison au même moment, c'est là que le vendeur a le plus de pouvoir de négociation, sur le prix comme sur les conditions et les délais.", "A well-chosen price doesn’t mean a low price. It means a price that makes the right buyers want to visit quickly, sometimes at the same time. When several people are interested in the same house at the same moment, that’s when the seller has the most negotiating power, on price as well as on conditions and timelines."],
+      ["p", "À l'inverse, une maison au-dessus du marché travaille pour les autres : elle fait paraître les maisons voisines comme de meilleures affaires.", "On the other hand, a house priced above the market works for the others: it makes the neighbouring houses look like better deals."],
+      ["h2", "L'évaluation municipale et l'émotion", "Municipal assessment and emotion"],
+      ["p", "Deux pièges reviennent souvent. Le premier, c'est de se fier à l'évaluation municipale. Elle sert au calcul des taxes et elle ne reflète pas toujours ce que les acheteurs sont prêts à payer aujourd'hui. Le deuxième, c'est l'attachement. On a mis du cœur dans sa maison, et c'est normal. Mais l'acheteur, lui, paie pour ce qu'il voit et ce qu'il peut comparer.", "Two traps come up often. The first is relying on the municipal assessment. It’s used to calculate taxes and doesn’t always reflect what buyers are willing to pay today. The second is attachment. You’ve put your heart into your house, and that’s normal. But the buyer pays for what they see and what they can compare."],
+      ["p", "Mon rôle, c'est de vous donner l'heure juste, même quand ce n'est pas ce que vous espériez entendre. C'est comme ça qu'on prend une décision éclairée.", "My role is to give you the straight facts, even when it’s not what you were hoping to hear. That’s how you make an informed decision."],
+      ["h2", "Et ensuite?", "What’s next?"],
+      ["p", "Si vous pensez vendre dans les prochains mois, le meilleur moment pour parler de prix, c'est avant d'afficher. On regarde ensemble les données de votre secteur, on discute de vos objectifs, et je vous dis franchement où je positionnerais votre propriété et pourquoi.", "If you’re thinking of selling in the coming months, the best time to talk about price is before listing. We look at the data for your area together, we discuss your goals, and I tell you frankly where I would position your property and why."],
+      ["lien", "Obtenir une évaluation gratuite", "evaluation.html"],
+    ],
+  },
+  {
     slug: "blogue-vendre-en-hiver.html",
     publie: true,
     photo: "https://images.unsplash.com/photo-1553550319-d8d5393e1c80?auto=format&fit=crop&w=2000&q=80",
@@ -127,6 +163,7 @@ export const ARTICLES = [
 
 // Liens vers le blogue de Royal LePage (on ne copie pas leurs textes, on y renvoie)
 export const LIENS_RLP = [
+  ["Conseils de déneigement pour les propriétaires", "Snow removal tips for homeowners", "https://blogue.royallepage.ca/conseils-de-deneigement-pour-les-proprietaires/"],
   ["Acheter un condo au Québec : ce qu'il faut savoir sur le syndicat et le fonds de prévoyance", "Buying a condo in Quebec: what to know about the syndicate and the contingency fund", "https://blogue.royallepage.ca/acheter-un-condo-au-quebec-ce-quil-faut-savoir-sur-le-syndicat-et-le-fonds-de-prevoyance/"],
   ["Préparer votre maison pour la première vague de froid", "Getting your home ready for the first cold snap", "https://blogue.royallepage.ca/preparer-votre-maison-pour-la-premiere-vague-de-froid/"],
   ["Des moyens simples de réduire votre facture de chauffage cet hiver", "Simple ways to lower your heating bill this winter", "https://blogue.royallepage.ca/des-moyens-simples-de-reduire-votre-facture-de-chauffage-cet-hiver/"],
@@ -156,6 +193,22 @@ export const TEXTES = [
 // et un lien vers l'article original. On ne copie jamais leur texte.
 const IMG = "https://blogue.royallepage.ca/wp-content/uploads/";
 export const ARTICLES_RLP = [
+  {
+    slug: "blogue-conseils-deneigement.html",
+    cat: ["Rénovations", "Renovations"],
+    titre: ["Conseils de déneigement pour les propriétaires", "Snow removal tips for homeowners"],
+    auteur: "Michelle McNally", date: "2026-12-02",
+    image: IMG + "2026/12/shoveling-tips-hero-image-scaled.jpg", vignette: IMG + "2026/12/shoveling-tips-hero-image-1012x675.jpg",
+    resume: ["Se préparer avant la première bordée, pelleter sans se blesser, choisir le bon fondant et savoir quoi dégager : un guide pratique pour passer l'hiver sereinement.", "Getting ready before the first snowfall, shovelling without getting hurt, choosing the right de-icer and knowing what to clear: a practical guide to a calm winter."],
+    intro: ["Royal LePage propose un guide simple pour bien gérer la neige autour de la maison cet hiver.", "Royal LePage offers a simple guide to handling snow around your home this winter."],
+    points: [
+      ["Préparer son équipement et repérer les obstacles avant la première neige évite bien des soucis.", "Getting your equipment ready and spotting obstacles before the first snow saves a lot of trouble."],
+      ["Pelleter souvent, en petites quantités et en pliant les genoux, protège le dos.", "Shovelling often, in small loads and bending your knees, protects your back."],
+      ["Le choix du fondant compte pour protéger le béton, les pelouses et les animaux.", "Choosing the right de-icer matters to protect concrete, lawns and pets."],
+      ["Quand la propriété est à vendre, une entrée bien dégagée fait une bonne première impression.", "When the property is for sale, a well-cleared entrance makes a good first impression."],
+    ],
+    url: "https://blogue.royallepage.ca/conseils-de-deneigement-pour-les-proprietaires/",
+  },
   {
     slug: "blogue-deco-fetes-maison-a-vendre.html",
     cat: ["Décoration", "Decor"],
