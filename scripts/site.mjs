@@ -1629,6 +1629,7 @@ const CSS_BLOGUE = `<style>
 .article p.astuce{background:#F2EFEC;border-left:3px solid #130F0C;padding:18px 22px;margin:22px 0}
 .article p.astuce strong{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
 .article strong{font-weight:600;color:#130F0C}
+.article .graphique{margin:36px 0}.article .graphique .cadre{position:relative;width:100%;padding-top:50%;overflow:hidden;background:#fff;border:1px solid var(--line)}.article .graphique iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.article .graphique figcaption{font-size:13px;color:#777;margin-top:10px}
 .article .instagram-media{margin:32px auto!important;width:100%!important;max-width:620px!important;min-width:280px!important}
 .article .suite{display:inline-block;margin-top:26px}
 .article .retour{display:inline-block;margin-bottom:26px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:inherit}
@@ -1675,6 +1676,8 @@ const texteCompletRLP = (a) => {
     if (!l) return;
     const ig = l.match(/^https?:\/\/(?:www\.)?instagram\.com\/(p|reel)\/([\w-]+)/);
     if (ig) return bl.push({ t: "ig", v: `https://www.instagram.com/${ig[1]}/${ig[2]}/` });
+    const cv = l.match(/^(https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view)\S*(?:\s*\|\s*(.+))?$/);
+    if (cv) return bl.push({ t: "canva", v: cv[1] + "?embed", src: cv[2] || "" });
     if (/^[-•]\s+/.test(l)) return bl.push({ t: "li", v: l.replace(/^[-•]\s+/, "") });
     if (/^##\s*/.test(l)) return bl.push({ t: "h2", v: l.replace(/^##\s*/, "") });
     const suivant = lignes.slice(i + 1).find((x) => x);
@@ -1696,6 +1699,7 @@ const texteCompletRLP = (a) => {
   for (const x of bl) {
     if (x.t === "li") { liste.push(`<li>${esc(x.v)}</li>`); continue; }
     fermer();
+    if (x.t === "canva") { h += `<figure class="graphique"><div class="cadre"><iframe loading="lazy" src="${x.v}" title="Graphique" allowfullscreen></iframe></div>${x.src ? `<figcaption>${esc(x.src)}</figcaption>` : ""}</figure>`; continue; }
     if (x.t === "ig") { h += `<blockquote class="instagram-media" data-instgrm-permalink="${x.v}" data-instgrm-version="14"><a href="${x.v}" target="_blank" rel="noopener">Voir cette publication sur Instagram</a></blockquote>`; continue; }
     if (x.t === "h2") { h += x.num ? `<h2 class="num"><span>${esc(x.v.match(/^\d+/)[0].padStart(2, "0"))}</span>${esc(x.v.replace(/^\d{1,2}[.)]\s+/, ""))}</h2>` : `<h2>${esc(x.v)}</h2>`; continue; }
     const lab = x.v.match(/^([^:]{3,40})\s:\s+(.+)$/);
