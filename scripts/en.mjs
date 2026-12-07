@@ -29,7 +29,7 @@ export const T = {
   "Chaque propriété mérite d'être vue sous son meilleur jour.": "Every property deserves to be seen at its best.",
   "Trouver la bonne propriété, et savoir exactement ce que vous achetez.": "Find the right property, and know exactly what you are buying.",
   "Des immeubles à revenus qui rapportent vraiment.": "Income properties that truly pay off.",
-  "Le souci du détail, du chantier jusqu'au notaire.": "Attention to detail, from the job site to the notary.",
+  "Le souci du détail, de la première rencontre à la remise des clés.": "Attention to detail, from the first meeting to the moment you get the keys.",
   "Une estimation basée sur les ventes récentes de votre secteur. Sans engagement.": "An estimate based on recent sales in your area. No commitment.",
   "Quelques questions, et je vous reviens avec une estimation basée sur les ventes récentes de votre secteur. Sans engagement.": "A few questions, and I will get back to you with an estimate based on recent sales in your area. No commitment.",
   "Évaluation gratuite | Gilles Jr. Dulude, courtier immobilier": "Free evaluation | Gilles Jr. Dulude, real estate broker",

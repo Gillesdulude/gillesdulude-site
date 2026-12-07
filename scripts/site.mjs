@@ -922,7 +922,7 @@ function pageAPropos(cfg) {
   </div>
 </div></section>
 
-${bandePhoto("", "erables-cuisine", "Le souci du détail, du chantier jusqu'au notaire.", "Obtenir mon évaluation", "evaluation.html")}
+${bandePhoto("", "erables-cuisine", "Le souci du détail, de la première rencontre à la remise des clés.", "Obtenir mon évaluation", "evaluation.html")}
 
 <section><div class="wrap">
   <p class="over">Mes engagements</p>
