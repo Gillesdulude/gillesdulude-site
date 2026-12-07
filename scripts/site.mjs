@@ -1586,6 +1586,7 @@ for (const a of ARTICLES) {
   for (const k of ["cat", "titre", "resume"]) T[norm(a[k][0])] = a[k][1];
   T[norm(a.titre[0] + " | Gilles Jr. Dulude")] = a.titre[1] + " | Gilles Jr. Dulude";
   T[norm(lectureFr(a))] = lectureEn(a);
+  T[norm("Écrit par Gilles Jr. Dulude · " + dateFr(a.date))] = "Written by Gilles Jr. Dulude · " + lectureEn(a).split(" · ")[0];
   for (const [t, f, e] of a.blocs) if (t !== "lien") T[norm(f)] = e;
 }
 const LIENS_EN = { "Voir l'article original": "See the original article", "Article publié sur le blogue de Royal LePage.": "Article published on the Royal LePage blog.", "Obtenir une évaluation gratuite": "Get a free evaluation", "Voir comment je vous accompagne à l'achat": "See how I guide you when buying", "Voir comment je vous accompagne en investissement": "See how I guide you when investing", "Obtenir une évaluation gratuite de ma propriété": "Get a free evaluation of my property" };
@@ -1600,6 +1601,7 @@ for (const a of ARTICLES_RLP) {
   for (const [f, e] of a.points) T[norm(f)] = e;
   T[norm(`Par ${a.auteur} · ${dateFr(a.date)}`)] = `By ${a.auteur} · ${dateEn(a.date)}`;
   T[norm(`Par ${a.auteur}`)] = `By ${a.auteur}`;
+  T[norm(`Écrit par ${a.auteur} · ${dateFr(a.date)}`)] = `Written by ${a.auteur} · ${dateEn(a.date)}`;
   T[norm(`· ${dateFr(a.date)} · Blogue Royal LePage`)] = `· ${dateEn(a.date)} · Royal LePage blog`;
   T[norm(a.titre[0] + " | Blogue | Gilles Jr. Dulude")] = a.titre[1] + " | Blog | Gilles Jr. Dulude";
 }
@@ -1658,9 +1660,9 @@ section.rlp-hero{display:flex!important;width:100%;box-sizing:border-box}
 @media (max-width:640px){.blogue-grille{grid-template-columns:1fr}.article h2{font-size:24px}.article p,.article li{font-size:17px}}
 </style>`;
 const escG = (t) => esc(t).replace(/« /g, "«&nbsp;").replace(/ »/g, "&nbsp;»");
-const carteArticle = (a) => a.photo ? `<a class="blogue-carte img" href="${a.slug}"><div class="ph"><img src="${a.photo.replace(/\.jpg$/, "-m.jpg").replace("w=2000", "w=900")}" alt="" loading="lazy" decoding="async"></div><div class="in"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">${lectureFr(a)}</p><p>${esc(a.resume[0])}</p><span class="plus">Lire l'article</span></div></a>` : `<a class="blogue-carte" href="${a.slug}"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">${lectureFr(a)}</p><p>${esc(a.resume[0])}</p><span class="plus">Lire l'article</span></a>`;
+const carteArticle = (a) => a.photo ? `<a class="blogue-carte img" href="${a.slug}"><div class="ph"><img src="${a.photo.replace(/\.jpg$/, "-m.jpg").replace("w=2000", "w=900")}" alt="" loading="lazy" decoding="async"></div><div class="in"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">Écrit par Gilles Jr. Dulude · ${dateFr(a.date)}</p><p>${esc(a.resume[0])}</p><span class="plus">Lire l'article</span></div></a>` : `<a class="blogue-carte" href="${a.slug}"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">Écrit par Gilles Jr. Dulude · ${dateFr(a.date)}</p><p>${esc(a.resume[0])}</p><span class="plus">Lire l'article</span></a>`;
 
-const carteRLP = (a) => `<a class="blogue-carte img" href="${a.slug}"><div class="ph"><img src="${esc(a.vignette)}" alt="${esc(a.titre[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="in"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">Par ${esc(a.auteur)} · ${dateFr(a.date)}</p><p class="meta src">Blogue Royal LePage</p><p>${esc(a.resume[0])}</p><span class="plus">${existsSync(`contenu/blogue-rlp/${a.slug.replace(/\.html$/, "")}.txt`) ? "Lire l'article" : "Lire le résumé"}</span></div></a>`;
+const carteRLP = (a) => `<a class="blogue-carte img" href="${a.slug}"><div class="ph"><img src="${esc(a.vignette)}" alt="${esc(a.titre[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="in"><p class="cat">${esc(a.cat[0])}</p><h3>${esc(a.titre[0])}</h3><p class="meta">Écrit par ${esc(a.auteur)} · ${dateFr(a.date)}</p><p class="meta src">Blogue Royal LePage</p><p>${esc(a.resume[0])}</p><span class="plus">${existsSync(`contenu/blogue-rlp/${a.slug.replace(/\.html$/, "")}.txt`) ? "Lire l'article" : "Lire le résumé"}</span></div></a>`;
 const triRLP = () => [...ARTICLES_RLP].sort((x, y) => y.date.localeCompare(x.date));
 
 
