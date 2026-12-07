@@ -1758,7 +1758,7 @@ ${autres.length ? `<section><div class="wrap"><p class="over">À lire aussi</p><
 
 const ARTICLES_PUBLIES = () => ARTICLES.filter((a) => a.publie).sort((x, y) => y.date.localeCompare(x.date));
 function pageBlogue(cfg) {
-  const cartes = [...ARTICLES_PUBLIES().map(carteArticle), ...triRLP().map(carteRLP)].join("");
+  const cartes = [...ARTICLES_PUBLIES().map((a) => [a.date, carteArticle(a)]), ...triRLP().map((a) => [a.date, carteRLP(a)])].sort((x, y) => y[0].localeCompare(x[0])).map((x) => x[1]).join("");
   return head(cfg, "Blogue | Gilles Jr. Dulude, courtier immobilier résidentiel et commercial", "Conseils immobiliers pour vendre, acheter et prendre soin de votre propriété, par Gilles Jr. Dulude, courtier sur la Rive-Sud.", CSS_BLOGUE) +
     header(cfg, "blogue.html") +
     pageHero("Blogue", "Le blogue <em>immobilier.</em>", "") + `
