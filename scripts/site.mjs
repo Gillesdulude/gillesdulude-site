@@ -1466,6 +1466,22 @@ function pageConfidentialite(cfg) {
 }
 
 
+// Raccourci « Portail » pour l'écran d'accueil du iPhone (hors menus, non indexé).
+// Redirige aussitôt vers l'application Apps Script, sauf avec ?installer (laisse le temps d'ajouter à l'écran d'accueil).
+function pagePortail() {
+  const CIBLE = "https://script.google.com/a/macros/gillesdulude.com/s/AKfycbwsMhzijPj93ywFrYhLTF3Dga3_L7_VYUz8ey6B3m10GOBmeOqCmFloYxm9bVkbVm6uzg/exec";
+  const ICONE = "/assets/espace-client-icone-512.png";
+  return `<!DOCTYPE html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Portail</title>
+<link rel="icon" type="image/png" sizes="512x512" href="${ICONE}"><link rel="apple-touch-icon" href="${ICONE}">
+<meta name="apple-mobile-web-app-title" content="Portail"><meta name="application-name" content="Portail"><meta name="theme-color" content="#130F0C">
+<script>if(!/[?&]installer\\b/.test(location.search))location.replace(${JSON.stringify(CIBLE)});</script>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#130F0C;color:#F9F6F4;font:16px/1.6 Gantari,system-ui,-apple-system,sans-serif;text-align:center}.c{padding:40px 24px;max-width:420px}img{width:96px;height:96px;display:block;margin:0 auto 22px}h1{font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}p{margin:0 0 26px;color:rgba(249,246,244,.75)}a{display:inline-block;background:#F9F6F4;color:#130F0C;text-decoration:none;font-weight:600;padding:14px 34px}</style>
+</head><body><div class="c"><img src="${ICONE}" alt=""><h1>Portail</h1>
+<p>Pour ajouter le portail à l'écran d'accueil : touchez Partager, puis « Sur l'écran d'accueil ».</p>
+<a href="${CIBLE}">Continuer</a></div></body></html>`;
+}
+
 function llmsTxt(cfg) {
   const c = cfg.courtier, r = cfg.reseaux || {};
   return `# Gilles Jr. Dulude, courtier immobilier résidentiel et commercial
@@ -2034,6 +2050,7 @@ export function renderSite(cfg, listings, { apercu = "" } = {}) {
       .replace("</head>", alt(f, "en") + "</head>");
   }
   out["essai/index.html"] = accueilEssai(cfg, fr, true);
+  out["portail/index.html"] = pagePortail();
   out["llms.txt"] = llmsTxt(cfg);
   return out;
 }
