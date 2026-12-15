@@ -6,7 +6,7 @@ export const ARTICLES = [
   {
     slug: "blogue-preparer-achat-printemps.html",
     publie: true,
-    photo: "https://images.unsplash.com/photo-1743487014165-c26c868b8186?auto=format&fit=crop&w=2000&q=80",
+    photo: "https://images.unsplash.com/photo-1636174084938-60ccf48cd8df?auto=format&fit=crop&w=2000&q=80",
     date: "2026-12-15",
     lecture: 4,
     cat: ["Acheter", "Buying"],
