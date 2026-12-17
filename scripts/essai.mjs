@@ -165,8 +165,9 @@ export function sectionDistinctions(P = "../", fond = "clair") {
 }
 const VAR_PRIX = process.env.PRIX_VARIANTE || "courtier";
 export const DISTINCTIONS_CSS = `
+@media (min-width:861px){.e section.sec.gilles{padding:0}.e .gilles .photo{width:42%}.e .gilles .wrap{min-height:620px;padding-top:80px;padding-bottom:70px}.e section.equipe-acc{padding-top:80px}}
 .e .gilles .pa-note-c{font-size:11px!important;line-height:1.5;color:rgba(249,246,244,.45)!important;margin:14px 0 0!important}.e .gilles .pa-note-c a{text-decoration:underline}.e .gilles .pa-note-c sup{font-size:.6em}
-.e .gilles .pa-logos.mini{display:flex;align-items:center;gap:26px;margin:6px 0 30px}.e .gilles .pa-logos.mini img{height:auto}.e .gilles .pa-logos.mini .haut{width:62px}.e .gilles .pa-logos.mini .rond{width:84px}.e .gilles .pa-logos.mini .large{width:120px}
+.e .gilles .pa-logos.mini{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:6px 0 30px;max-width:none}.e .gilles .pa-logos.mini img{height:auto}.e .gilles .pa-logos.mini .haut{width:62px}.e .gilles .pa-logos.mini .rond{width:84px}.e .gilles .pa-logos.mini .large{width:120px}
 @media (max-width:600px){.e .gilles .pa-logos.mini{gap:14px}.e .gilles .pa-logos.mini .haut{width:48px}.e .gilles .pa-logos.mini .rond{width:66px}.e .gilles .pa-logos.mini .large{width:96px}}
 .e .prix-an{padding:110px 0 70px}
 .e .prix-an.clair{background:#fff;border-bottom:1px solid var(--line)}
