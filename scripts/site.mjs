@@ -642,7 +642,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 .pn-lang a.lang{display:none;text-decoration:none;font-size:12px;letter-spacing:.12em;color:#d9d4cb;border:1px solid rgba(249,246,244,.35);padding:6px 12px}
 /* Variante A : panneau déroulant sous l'en-tête */
 .nav-deroulant .panneau-nav{top:var(--haut-nav,76px);left:0;right:0;max-height:calc(100vh - var(--haut-nav,76px));transform:translateY(-12px);border-bottom:1px solid rgba(249,246,244,.1)}
-.nav-deroulant .pn-in{max-width:1240px;margin:0 auto;padding:44px 40px 40px}
+.nav-deroulant .pn-in{max-width:1240px;margin:0 auto;padding:14px 40px 36px}
 .nav-deroulant .pn-liens{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
 .nav-deroulant .pn-liens a{font:400 24px/1.2 Gantari,system-ui,sans-serif;padding:18px 0;border-bottom:1px solid rgba(249,246,244,.1)}
 .nav-deroulant .pn-liens a:hover{padding-left:6px}
@@ -677,7 +677,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
   .top .logo img{height:32px}
   .pn-lang a.lang{display:inline-block}
   .nav-deroulant .pn-liens,.nav-plein .pn-liens{grid-template-columns:1fr}
-  .nav-deroulant .pn-in,.nav-plein .pn-in{padding:28px 24px 36px}
+  .nav-deroulant .pn-in{padding:6px 24px 32px}.nav-plein .pn-in{padding:28px 24px 36px}
   .nav-deroulant .pn-liens a{font-size:22px;padding:15px 0}
   .nav-plein .pn-liens a{font-size:30px;padding:11px 0}
   .nav-tiroir .pn-in{padding:96px 28px 36px}
@@ -784,7 +784,6 @@ function header(cfg, current) {
 <div class="pn-voile" onclick="navBascule(false)"></div>
 <div class="panneau-nav" id="panneau-nav"><div class="pn-in">
   <button class="pn-fermer" type="button" aria-label="Fermer" onclick="navBascule(false)"><span>Fermer</span><span class="f-ico" aria-hidden="true"><i></i><i></i></span></button>
-  <p class="pn-sur">Navigation</p>
   <ul class="pn-liens">${tous}</ul>
   <div class="pn-pied"><div class="pn-coord">${coord}</div><div class="pn-lang">{{LANG}}</div></div>
 </div></div>
