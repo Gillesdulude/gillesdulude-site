@@ -642,7 +642,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 .pn-lang a.lang{display:none;text-decoration:none;font-size:12px;letter-spacing:.12em;color:#d9d4cb;border:1px solid rgba(249,246,244,.35);padding:6px 12px}
 /* Variante A : panneau déroulant sous l'en-tête */
 .nav-deroulant .panneau-nav{top:var(--haut-nav,76px);left:0;right:0;max-height:calc(100vh - var(--haut-nav,76px));transform:translateY(-12px);border-bottom:1px solid rgba(249,246,244,.1)}
-.nav-deroulant .pn-in{max-width:1240px;margin:0 auto;padding:44px 24px 40px}
+.nav-deroulant .pn-in{max-width:1240px;margin:0 auto;padding:44px 40px 40px}
 .nav-deroulant .pn-liens{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
 .nav-deroulant .pn-liens a{font:400 24px/1.2 Gantari,system-ui,sans-serif;padding:18px 0;border-bottom:1px solid rgba(249,246,244,.1)}
 .nav-deroulant .pn-liens a:hover{padding-left:6px}
@@ -771,7 +771,7 @@ ${jsonLd(cfg)}${extra}
 function header(cfg, current) {
   const cur = (f) => (f === current ? ' aria-current="page"' : "");
   const visibles = PAGES.filter((p) => p.visible).map((p) => `<a href="${p.file}"${cur(p.file)}>${p.nav}</a>`).join("");
-  const tous = PAGES.map((p, i) => `<li><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
+  const tous = PAGES.filter((p) => p.file !== "index.html").map((p, i) => `<li><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
   const c = cfg.courtier || {};
   const coord = [c.telephone ? `<a href="${telHref(c.telephone)}">${esc(c.telephone)}</a>` : "", c.courriel ? `<a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a>` : ""].join("");
   return `{{APERCU}}
