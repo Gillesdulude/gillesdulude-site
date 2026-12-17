@@ -105,7 +105,7 @@ export function piedDePage(cfg, P = "", { horizon = false } = {}) {
   const socs = [r.facebook ? `<li><a class="soc" href="${esc(r.facebook)}" target="_blank" rel="noopener">${ICO_FB}Facebook</a></li>` : "", r.instagram ? `<li><a class="soc" href="${esc(r.instagram)}" target="_blank" rel="noopener">${ICO_IG}Instagram</a></li>` : ""].join("");
   return `<footer class="pied"><div class="pied-haut">${motifGD("pied-motif")}
   <div class="wrap">
-    <div><div class="logos"><img src="${P}assets/logo-h-light.png" alt="Gilles Jr. Dulude"><span class="sep"></span><img src="${P}assets/rlp-mono.png" alt="Royal LePage Distinction"></div><p>Courtier immobilier résidentiel et commercial. Rive-Sud de Montréal.</p></div>
+    <div><div class="logos"><img src="${P}assets/logo-h-light.png" alt="Gilles Jr. Dulude"><span class="sep"></span><img src="${P}assets/rlp-mono.png" alt="Royal LePage Distinction"></div><p>Courtier immobilier résidentiel et commercial. Rive-Sud de Montréal.</p><div class="pied-prix">${DISTINCTIONS.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${x.blanc}" alt="${esc(x.nom)} ${DISTINCTIONS.annee}" loading="lazy" decoding="async">`).join("")}</div></div>
     <div><h4>Navigation</h4><ul><li><a href="${P}index.html">Accueil</a></li><li><a href="${P}vendre.html">Vendre</a></li><li><a href="${P}acheter.html">Acheter</a></li><li><a href="${P}investir.html">Investir</a></li><li><a href="${P}marche.html">Marché</a></li><li><a href="${P}blogue.html">Blogue</a></li><li><a href="${P}proprietes.html">Propriétés</a></li></ul></div>
     <div><h4>Découvrir</h4><ul><li><a href="${P}evaluation.html">Évaluation gratuite</a></li><li><a href="${P}a-propos.html">À propos</a></li><li><a href="${P}contact.html">Contact</a></li></ul></div>
     <div><h4>Me joindre</h4><ul><li><a href="${telHref}">${esc(tel)}</a></li><li><a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a></li></ul>${socs ? `<h4 style="margin-top:28px">Suivez-moi</h4><ul>${socs}</ul>` : ""}</div>
@@ -115,6 +115,8 @@ export function piedDePage(cfg, P = "", { horizon = false } = {}) {
 </footer>`;
 }
 export const PIED_CSS = `${PHOTO_CSS}${MOTION_CSS}
+footer .pied-prix{display:flex;align-items:center;gap:18px;margin-top:22px;opacity:.85}footer .pied-prix img{height:auto;display:block}footer .pied-prix .haut{width:30px}footer .pied-prix .rond{width:44px}footer .pied-prix .large{width:66px}
+
 .pied-haut{position:relative;overflow:hidden}.pied-haut>.wrap{position:relative;z-index:1}footer.pied .pied-motif{position:absolute;right:-140px;bottom:-160px;width:620px;height:auto;aspect-ratio:1;opacity:.07;pointer-events:none;z-index:0}footer.pied>*:not(.pied-motif){position:relative;z-index:1}footer.pied .pied-motif+.wrap{border-top:0}
 @media (max-width:860px){footer.pied .pied-motif{width:380px;right:-120px;bottom:-80px}}
 footer.pied{position:relative;overflow:hidden;background:#130F0C;color:rgba(249,246,244,.7);font-size:14px;padding:0}
