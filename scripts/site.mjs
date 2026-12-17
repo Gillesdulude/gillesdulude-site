@@ -27,7 +27,7 @@ const PAGES = [
   { file: "contact.html", nav: "Contact" },
 ];
 // Variante du panneau de navigation (hamburger) : "deroulant", "tiroir" ou "plein"
-const NAV_VARIANTE = process.env.NAV_VARIANTE || "tiroir";
+const NAV_VARIANTE = process.env.NAV_VARIANTE || "deroulant";
 
 const CSS_EPURE = `
 ${PIED_CSS}
