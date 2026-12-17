@@ -134,6 +134,59 @@ footer.pied .bas .wrap{display:flex;justify-content:space-between;gap:20px}
 @media (max-width:980px){footer.pied .pied-haut>.wrap{grid-template-columns:1fr 1fr}footer.pied .pied-haut>.wrap>div:first-child{grid-column:1/-1}}
 @media (max-width:640px){footer.pied .pied-haut>.wrap{grid-template-columns:1fr}footer.pied .bas .wrap{flex-direction:column;gap:6px}}`;
 
+
+// Distinctions Royal LePage de l'année (logos officiels non modifiés, symboles MD/MC exigés par Royal LePage)
+export const DISTINCTIONS = {
+  annee: 2026,
+  prix: [
+    { nom: "Cercle Sélect", mc: true, logo: "cercle-select-2026.png", blanc: "cercle-select-2026.png", haut: true },
+    { nom: "Top 5 % National", mc: true, logo: "top5-2026-fr.webp", blanc: "top5-2026-blanc-fr.webp" },
+    { nom: "Top 10 % National", mc: true, logo: "top10-2026-fr.webp", blanc: "top10-2026-blanc-fr.webp" },
+    { nom: "Attestation Diamant", mc: false, logo: "diamant-2026-fr.webp", blanc: "diamant-2026-blanc-fr.webp", large: true },
+  ],
+};
+export function sectionDistinctions(P = "../", fond = "clair") {
+  const d = DISTINCTIONS, blanc = fond === "noir";
+  const logos = d.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${blanc ? x.blanc : x.logo}" alt="${esc(x.nom)} ${d.annee}" loading="lazy" decoding="async">`).join("");
+  const liste = d.prix.map((x) => `<li><span>${esc(x.nom)}${x.mc ? "<sup>MC</sup>" : ""}</span><span class="mono">${d.annee}</span></li>`).join("");
+  return `<section class="sec prix-an ${blanc ? "noir" : "clair"}"><div class="wrap">
+  <div class="pa-txt">
+    <p class="tag">Distinctions ${d.annee}</p>
+    <h2 class="cap">Parmi les meilleurs courtiers Royal LePage au pays.</h2>
+    <ul class="pa-liste">${liste}</ul>
+  </div>
+  <div class="pa-logos">${logos}</div>
+</div>
+<p class="pa-note wrap">Prix et distinctions de Royal LePage<sup>MD</sup>. Consultez les renseignements et les avis importants sur les marques de commerce de Royal LePage<sup>MD</sup> à l'adresse <a href="https://rlp.ca/avisjuridiquesetdecharges" target="_blank" rel="noopener">rlp.ca/avisjuridiquesetdecharges</a>.</p>
+</section>`;
+}
+const VAR_PRIX = process.env.PRIX_VARIANTE || "noir";
+export const DISTINCTIONS_CSS = `
+.e .gilles .pa-logos.mini{display:flex;align-items:center;gap:26px;margin:6px 0 30px}.e .gilles .pa-logos.mini img{height:auto}.e .gilles .pa-logos.mini .haut{width:62px}.e .gilles .pa-logos.mini .rond{width:84px}.e .gilles .pa-logos.mini .large{width:120px}
+@media (max-width:600px){.e .gilles .pa-logos.mini{gap:14px}.e .gilles .pa-logos.mini .haut{width:48px}.e .gilles .pa-logos.mini .rond{width:66px}.e .gilles .pa-logos.mini .large{width:96px}}
+.e .prix-an{padding:110px 0 70px}
+.e .prix-an.clair{background:#fff;border-bottom:1px solid var(--line)}
+.e .prix-an.noir{background:#131313;color:#F9F6F4}
+.e .prix-an>.wrap:first-child{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.e .prix-an h2{font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin:24px 0 34px;max-width:520px}
+.e .prix-an .pa-liste{list-style:none;border-top:1px solid currentColor}
+.e .prix-an .pa-liste li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.e .prix-an.noir .pa-liste li{border-color:rgba(249,246,244,.16)}
+.e .prix-an .pa-liste .mono,.e .prix-an.clair .tag{color:var(--mut)}
+.e .prix-an.noir .pa-liste .mono,.e .prix-an.noir .tag{color:rgba(249,246,244,.6)}
+.e .prix-an sup{font-size:.55em;margin-left:1px;letter-spacing:0}
+.e .prix-an .pa-logos{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.e .prix-an .pa-logos img{flex:0 0 auto;height:auto}
+.e .prix-an .pa-logos .haut{width:104px}
+.e .prix-an .pa-logos .rond{width:138px}
+.e .prix-an .pa-logos .large{width:190px}
+.e .prix-an .pa-note{font-size:12px;line-height:1.5;color:var(--mut);margin-top:56px}
+.e .prix-an.noir .pa-note{color:rgba(249,246,244,.5)}
+.e .prix-an .pa-note a{text-decoration:underline}
+@media (max-width:980px){.e .prix-an>.wrap:first-child{grid-template-columns:1fr;gap:44px}}
+@media (max-width:600px){.e .prix-an{padding:72px 0 48px}.e .prix-an .pa-logos{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;justify-items:center}.e .prix-an .pa-logos .haut{width:92px}.e .prix-an .pa-logos .rond{width:130px}.e .prix-an .pa-logos .large{width:100%;max-width:170px}.e .prix-an .pa-note{margin-top:40px}}
+`;
+
 export function pageEssai(cfg, listings, { avis = [], prixRLP = [], rdv = "#", rdvAttrs = "", haut = "", cssAncien = "", avisUrl = "#", boucles = "", chat = "", P = "../", tete = "", essai = true } = {}) {
   const c = cfg.courtier, m = cfg.marche || {};
   const tel = c.telephone || "", telHref = "tel:" + tel.replace(/[^\d+]/g, "");
@@ -343,6 +396,7 @@ h1,h2,h3,.bp-phrase,blockquote,.lead{text-wrap:balance}
 
 .e .prop video.boucle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;z-index:0}.e .prop video.boucle.joue{opacity:1}.e .prop video.boucle.joue~.vidtag{opacity:0}.e .prop .vidtag{transition:opacity .4s;position:absolute;top:18px;right:18px;z-index:2;background:rgba(19,15,12,.8);color:#F9F6F4;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
 ${PIED_CSS}
+${DISTINCTIONS_CSS}
 </style>
 </head>
 <body>
@@ -350,6 +404,7 @@ ${PIED_CSS}
 ${haut}
 <div class="e">
 ${essai ? `<div class="essai">Version d'essai</div>` : ""}
+${VAR_PRIX === "courtier" ? "" : sectionDistinctions(P, VAR_PRIX === "noir" ? "noir" : "clair")}
 
 <section class="sec sec-tete"><div class="wrap">
   <div class="entete">
@@ -392,7 +447,7 @@ ${rangs.length ? `<section class="sec fiche"><div class="wrap">
     <p class="tag">Le courtier</p>
     <blockquote class="cap">J'ai passé dix ans sur les chantiers avant l'immobilier.</blockquote>
     <p>Je vois ce qui fait la valeur d'une propriété, et ce qui peut nuire à sa vente.</p>
-    <div class="distinctions">${prixRLP.slice(0, 3).map(([n, a]) => `<div><span>${esc(n)}</span><span class="mono">${esc(a)}</span></div>`).join("")}</div>
+    ${VAR_PRIX === "courtier" ? `<div class="pa-logos mini">${DISTINCTIONS.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${x.blanc}" alt="${esc(x.nom)} ${DISTINCTIONS.annee}" loading="lazy">`).join("")}</div>` : ""}<div class="distinctions">${(VAR_PRIX === "courtier" ? prixRLP : prixRLP.filter(([, a]) => a !== String(DISTINCTIONS.annee))).slice(0, 3).map(([n, a]) => `<div><span>${esc(n)}</span><span class="mono">${esc(a)}</span></div>`).join("")}</div>
     <div class="tout" style="justify-content:flex-start;margin-top:28px"><a href="${P}a-propos.html">À propos de moi <span class="mono">→</span></a></div>
   </div>
 </div></section>

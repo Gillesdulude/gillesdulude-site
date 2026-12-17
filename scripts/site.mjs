@@ -607,6 +607,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 
 const SECTEURS = ["Chambly", "Carignan", "La Prairie", "Saint-Jean-sur-Richelieu", "Saint-Hubert", "Longueuil", "Brossard", "Mont-Saint-Hilaire", "Beloeil"];
 const PRIX = [
+  ["Cercle Sélect", "2026"], ["Top 5 % national", "2026"], ["Top 10 % national", "2026"], ["Attestation Diamant", "2026"],
   ["Rubis", "2025"], ["Top 5 % national", "2022"], ["Rubis", "2022"], ["Prix Diamant rouge", "2021"],
   ["Attestation Diamant", "2020"], ["Attestation Platine de directeur", "2019"], ["Palme d'or du président", "2018"],
 ];
@@ -2046,6 +2047,7 @@ export function renderSite(cfg, listings, { apercu = "" } = {}) {
     out["en/" + f] = traduire(h)
       .replace('<html lang="fr-CA">', '<html lang="en-CA">')
       .replace(/(["'(])assets\//g, "$1../assets/")
+      .replace(/(assets\/prix\/[a-z0-9-]+)-fr\.webp/g, "$1-en.webp")
       .replace("{{LANG}}", `<a class="lang" href="../${f}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`)
       .replace("</head>", alt(f, "en") + "</head>");
   }
