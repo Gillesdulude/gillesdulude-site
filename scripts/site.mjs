@@ -773,7 +773,8 @@ ${jsonLd(cfg)}${extra}
 function header(cfg, current) {
   const cur = (f) => (f === current ? ' aria-current="page"' : "");
   const visibles = PAGES.filter((p) => p.visible).map((p) => `<a href="${p.file}"${cur(p.file)}>${p.nav}</a>`).join("");
-  const tous = PAGES.filter((p) => p.file !== "index.html").map((p, i) => `<li${p.file === "contact.html" ? ' class="pn-mobile"' : ""}><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
+  const panneau = [["vendre.html", "Vendre"], ["acheter.html", "Acheter"], ["investir.html", "Investir"], ["marche.html", "Marché"], ["proprietes.html", "Propriétés"], ["blogue.html", "Blogue"], ["a-propos.html", "À propos"], ["evaluation.html", "Évaluation gratuite"], ["contact.html", "Contact", "pn-mobile"]];
+  const tous = panneau.map(([f, nom, cl], i) => `<li${cl ? ` class="${cl}"` : ""}><a href="${f}"${cur(f)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${nom}</a></li>`).join("");
   const c = cfg.courtier || {};
   const coord = [c.telephone ? `<a href="${telHref(c.telephone)}">${esc(c.telephone)}</a>` : "", c.courriel ? `<a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a>` : ""].join("");
   return `{{APERCU}}
