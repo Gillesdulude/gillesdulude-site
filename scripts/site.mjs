@@ -627,6 +627,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 .nav-ouvert .top .b-ico i:nth-child(3){top:6px;transform:rotate(-45deg)}
 .top .menu a.mobile-seul{display:none}
 .pn-voile{display:none}
+.pn-liens li.pn-mobile{display:none}
 .panneau-nav{position:fixed;z-index:19;background:var(--nb);color:var(--bc);visibility:hidden;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;overflow:auto}
 .nav-ouvert .panneau-nav{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .pn-sur{font:500 11px/1 Gantari,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gr);margin:0 0 26px;display:flex;align-items:center;gap:14px}
@@ -676,6 +677,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
   .top .burger{display:flex}
   .top .logo img{height:32px}
   .pn-lang a.lang{display:inline-block}
+  .pn-liens li.pn-mobile{display:block}
   .nav-deroulant .pn-liens,.nav-plein .pn-liens{grid-template-columns:1fr}
   .nav-deroulant .pn-in{padding:6px 24px 32px}.nav-plein .pn-in{padding:28px 24px 36px}
   .nav-deroulant .pn-liens a{font-size:22px;padding:15px 0}
@@ -771,7 +773,7 @@ ${jsonLd(cfg)}${extra}
 function header(cfg, current) {
   const cur = (f) => (f === current ? ' aria-current="page"' : "");
   const visibles = PAGES.filter((p) => p.visible).map((p) => `<a href="${p.file}"${cur(p.file)}>${p.nav}</a>`).join("");
-  const tous = PAGES.filter((p) => p.file !== "index.html").map((p, i) => `<li><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
+  const tous = PAGES.filter((p) => p.file !== "index.html").map((p, i) => `<li${p.file === "contact.html" ? ' class="pn-mobile"' : ""}><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
   const c = cfg.courtier || {};
   const coord = [c.telephone ? `<a href="${telHref(c.telephone)}">${esc(c.telephone)}</a>` : "", c.courriel ? `<a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a>` : ""].join("");
   return `{{APERCU}}
