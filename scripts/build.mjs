@@ -303,11 +303,11 @@ async function render(listings, { apercu = false, vendus = [] } = {}) {
     .replace("{{DATA}}", data);
 }
 
-// ---------- Propriétés vendues : gardées 14 jours avec l'étiquette « Vendu » ----------
+// ---------- Propriétés vendues : gardées 30 jours (1 mois, demande de Gilles) avec l'étiquette « Vendu » ----------
 // Le site garde en ligne un fichier etat.json. À chaque mise à jour, on compare avec la version précédente :
 // une inscription disparue de Centris est vérifiée. Si Centris confirme qu'elle est vendue (Closed),
-// elle reste 14 jours à la fin de la liste, sans prix. Expirée ou retirée : elle disparaît tout de suite.
-const JOURS_VENDU = 14;
+// elle reste 30 jours à la fin de la liste, sans prix. Expirée ou retirée : elle disparaît tout de suite.
+const JOURS_VENDU = 30;
 async function etatPrecedent() {
   const urls = [config.page?.domainePersonnalise && `https://${config.page.domainePersonnalise}/etat.json`, "https://gillesdulude.github.io/gillesdulude-site/etat.json"].filter(Boolean);
   for (const u of urls) {
