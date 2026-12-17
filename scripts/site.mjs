@@ -17,15 +17,17 @@ const telHref = (t) => "tel:" + String(t || "").replace(/[^0-9+]/g, "");
 
 const PAGES = [
   { file: "index.html", nav: "Accueil" },
-  { file: "vendre.html", nav: "Vendre" },
-  { file: "acheter.html", nav: "Acheter" },
-  { file: "investir.html", nav: "Investir" },
+  { file: "vendre.html", nav: "Vendre", visible: true },
+  { file: "acheter.html", nav: "Acheter", visible: true },
+  { file: "investir.html", nav: "Investir", visible: true },
+  { file: "proprietes.html", nav: "Propriétés", visible: true },
+  { file: "blogue.html", nav: "Blogue", visible: true },
   { file: "marche.html", nav: "Marché" },
-  { file: "blogue.html", nav: "Blogue" },
-  { file: "proprietes.html", nav: "Propriétés" },
   { file: "a-propos.html", nav: "À propos" },
   { file: "contact.html", nav: "Contact" },
 ];
+// Variante du panneau de navigation (hamburger) : "deroulant", "tiroir" ou "plein"
+const NAV_VARIANTE = process.env.NAV_VARIANTE || "tiroir";
 
 const CSS_EPURE = `
 ${PIED_CSS}
@@ -468,7 +470,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li{padding:4px 0}
 @media (max-width:700px){.defs{grid-template-columns:1fr}}
 .menu a{white-space:nowrap}
 @media (min-width:961px) and (max-width:1400px){.menu{gap:20px}.menu a{letter-spacing:.1em}}
-@media (min-width:961px) and (max-width:1120px){.menu{gap:13px}.menu a{letter-spacing:.04em;font-size:12px}.menu .cta{padding:9px 12px}.top .logo img{width:150px;height:auto}}
+@media (min-width:961px) and (max-width:1120px){.menu{gap:13px}.menu a{letter-spacing:.04em;font-size:12px}.menu .cta{padding:9px 12px}}
 .facon .tile h3{font:italic 400 24px/1.25 "Source Serif 4",Georgia,serif}
 /* Propriétés : tuiles pleine largeur comme à l'accueil */
 .grid.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
@@ -602,6 +604,85 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 .mlslink:hover{background:var(--warm)}
 #dlg .close{position:sticky;top:10px;float:right;margin:10px 12px -50px 0;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 @media (max-width:800px){#dlg .gal{aspect-ratio:4/3}#dlg .info{grid-template-columns:minmax(0,1fr);padding:22px 20px}#dlg .info>*{min-width:0}}
+/* ===== En-tête : menu court + hamburger (déc. 2026) ===== */
+.top .wrap{gap:28px}
+.top .logo{flex:0 0 auto}
+.top .logo img{height:38px;width:auto;max-width:none}
+.top .menu{display:flex;gap:30px;align-items:center;margin-left:auto;position:static;background:none;padding:0;border:0;flex-direction:row}
+.top .outils{display:flex;align-items:center;gap:18px}
+.top .outils a.lang{text-decoration:none;font-size:12px;letter-spacing:.12em;color:#d9d4cb;border:1px solid rgba(249,246,244,.35);padding:6px 10px}
+.top .outils a.lang:hover{border-color:var(--be);color:var(--bc)}
+.top .outils .cta{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--be);padding:10px 16px;color:var(--bc);white-space:nowrap}
+.top .outils .cta:hover{background:var(--be);color:var(--nb)}
+.top .burger{display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--bc);padding:8px 0 8px 4px;cursor:pointer;font:500 12px/1 Gantari,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.top .burger .b-txt{display:none}
+.top .b-ico{position:relative;width:26px;height:14px;display:block}
+.top .b-ico i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .35s ease,opacity .2s,top .35s ease}
+.top .b-ico i:nth-child(1){top:0}.top .b-ico i:nth-child(2){top:6px;left:8px}.top .b-ico i:nth-child(3){top:12px}
+.nav-ouvert .top .b-ico i:nth-child(1){top:6px;transform:rotate(45deg)}
+.nav-ouvert .top .b-ico i:nth-child(2){opacity:0}
+.nav-ouvert .top .b-ico i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.top .menu a.mobile-seul{display:none}
+.pn-voile{display:none}
+.panneau-nav{position:fixed;z-index:19;background:var(--nb);color:var(--bc);visibility:hidden;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;overflow:auto}
+.nav-ouvert .panneau-nav{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.pn-sur{font:500 11px/1 Gantari,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gr);margin:0 0 26px;display:flex;align-items:center;gap:14px}
+.pn-sur::after{content:"";height:1px;width:48px;background:currentColor;opacity:.6}
+.pn-liens{list-style:none;margin:0;padding:0}
+.pn-liens a{display:flex;align-items:baseline;gap:18px;text-decoration:none;color:var(--bc);transition:color .2s,padding .3s}
+.pn-liens a:hover{color:var(--gr)}
+.pn-liens a[aria-current]{color:var(--gr)}
+.pn-no{font:400 11px/1 Gantari,system-ui,sans-serif;letter-spacing:.12em;color:var(--gr);min-width:20px}
+.pn-pied{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid rgba(249,246,244,.14);padding-top:22px;margin-top:34px}
+.pn-coord a{display:block;text-decoration:none;color:#d9d4cb;font-size:15px;line-height:1.9}
+.pn-coord a:hover{color:var(--bc)}
+.pn-lang a.lang{display:none;text-decoration:none;font-size:12px;letter-spacing:.12em;color:#d9d4cb;border:1px solid rgba(249,246,244,.35);padding:6px 12px}
+/* Variante A : panneau déroulant sous l'en-tête */
+.nav-deroulant .panneau-nav{top:var(--haut-nav,76px);left:0;right:0;max-height:calc(100vh - var(--haut-nav,76px));transform:translateY(-12px);border-bottom:1px solid rgba(249,246,244,.1)}
+.nav-deroulant .pn-in{max-width:1240px;margin:0 auto;padding:44px 24px 40px}
+.nav-deroulant .pn-liens{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.nav-deroulant .pn-liens a{font:400 24px/1.2 Gantari,system-ui,sans-serif;padding:18px 0;border-bottom:1px solid rgba(249,246,244,.1)}
+.nav-deroulant .pn-liens a:hover{padding-left:6px}
+.nav-ouvert .nav-deroulant .pn-voile{display:block;position:fixed;inset:var(--haut-nav,76px) 0 0 0;background:rgba(19,15,12,.45);z-index:18}
+/* Variante B : tiroir latéral à droite */
+.nav-tiroir .panneau-nav{top:0;right:0;bottom:0;width:min(460px,100vw);transform:translateX(100%);border-left:1px solid rgba(249,246,244,.1);z-index:25}
+.nav-tiroir .pn-in{min-height:100%;display:flex;flex-direction:column;padding:120px 52px 44px}
+.nav-tiroir .pn-liens a{font:400 28px/1.15 Gantari,system-ui,sans-serif;padding:13px 0}
+.nav-tiroir .pn-liens a:hover{padding-left:8px}
+.nav-tiroir .pn-pied{margin-top:auto}
+.pn-fermer{display:none}
+.nav-tiroir .pn-fermer{display:flex;align-items:center;gap:14px;align-self:flex-end;background:none;border:0;color:var(--bc);cursor:pointer;font:500 12px/1 Gantari,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:8px 0;margin:-84px 0 60px}
+.pn-fermer .f-ico{position:relative;width:20px;height:20px;display:block}
+.pn-fermer .f-ico i{position:absolute;left:0;right:0;top:9px;height:1.5px;background:currentColor;transform:rotate(45deg)}.pn-fermer .f-ico i+i{transform:rotate(-45deg)}
+.nav-ouvert .nav-tiroir .pn-voile{display:block;position:fixed;inset:0;background:rgba(19,15,12,.55);z-index:24;backdrop-filter:blur(2px)}
+/* Variante C : plein écran éditorial */
+.nav-plein .burger .b-txt{display:inline}
+.nav-plein .panneau-nav{inset:var(--haut-nav,76px) 0 0 0;transform:translateY(-8px)}
+.nav-plein .pn-in{max-width:1240px;margin:0 auto;padding:64px 24px 48px;min-height:100%;display:flex;flex-direction:column}
+.nav-plein .pn-liens{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.nav-plein .pn-liens a{font:italic 400 clamp(30px,3.4vw,46px)/1.15 "Source Serif 4",Georgia,serif;padding:14px 0;border-bottom:1px solid rgba(249,246,244,.1)}
+.nav-plein .pn-liens a:hover{padding-left:10px}
+.nav-plein .pn-no{font-style:normal}
+.nav-plein .pn-pied{margin-top:auto}
+.nav-ouvert{overflow:hidden}
+.nav-ouvert .top .panneau-nav{transform:none}
+@media (min-width:961px) and (max-width:1180px){.top .menu{gap:20px}.top .menu a{letter-spacing:.1em;font-size:12px}.top .wrap{gap:20px}.top .outils{gap:14px}.top .logo img{height:32px}}
+@media (max-width:960px){
+  .top .menu{display:none}
+  .top .outils>a.lang,.top .outils .cta{display:none}
+  .top .burger{display:flex}
+  .top .logo img{height:32px}
+  .pn-lang a.lang{display:inline-block}
+  .nav-deroulant .pn-liens,.nav-plein .pn-liens{grid-template-columns:1fr}
+  .nav-deroulant .pn-in,.nav-plein .pn-in{padding:28px 24px 36px}
+  .nav-deroulant .pn-liens a{font-size:22px;padding:15px 0}
+  .nav-plein .pn-liens a{font-size:30px;padding:11px 0}
+  .nav-tiroir .pn-in{padding:96px 28px 36px}
+  .nav-tiroir .pn-liens a{font-size:24px;padding:11px 0}
+  .nav-tiroir .pn-fermer{margin:-72px 0 40px}
+}
+@media (max-width:420px){.top .logo img{height:28px}}
+
 `;
 
 
@@ -683,16 +764,27 @@ ${jsonLd(cfg)}${extra}
 }
 
 function header(cfg, current) {
-  const links = PAGES.filter((p) => p.file !== "contact.html" && p.haut !== false)
-    .map((p) => `<a href="${p.file}"${p.file === "index.html" ? ' class="mobile-seul"' : ""}${p.file === current ? ' aria-current="page"' : ""}>${p.nav}</a>`)
-    .join("");
+  const cur = (f) => (f === current ? ' aria-current="page"' : "");
+  const visibles = PAGES.filter((p) => p.visible).map((p) => `<a href="${p.file}"${cur(p.file)}>${p.nav}</a>`).join("");
+  const tous = PAGES.map((p, i) => `<li><a href="${p.file}"${cur(p.file)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${p.nav}</a></li>`).join("");
+  const c = cfg.courtier || {};
+  const coord = [c.telephone ? `<a href="${telHref(c.telephone)}">${esc(c.telephone)}</a>` : "", c.courriel ? `<a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a>` : ""].join("");
   return `{{APERCU}}
-<header class="top"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="Accueil"><img src="assets/logo-h-light.png" alt="Gilles Jr. Dulude, courtier immobilier résidentiel et commercial" width="172" height="38"></a>
-  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="const m=document.querySelector('.menu');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-  <nav class="menu">${links}{{LANG}}<a class="cta" href="contact.html"${current === "contact.html" ? ' aria-current="page"' : ""}>Contact</a></nav>
-</div></header>`;
+<header class="top nav-${NAV_VARIANTE}"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Accueil"><img src="assets/logo-h-light.png" alt="Gilles Jr. Dulude, courtier immobilier résidentiel et commercial" width="308" height="38"></a>
+  <nav class="menu" aria-label="Navigation">${visibles}</nav>
+  <div class="outils">{{LANG}}<a class="cta" href="contact.html"${cur("contact.html")}>Contact</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="panneau-nav" onclick="navBascule()"><span class="b-txt">Menu</span><span class="b-ico" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+</div>
+<div class="pn-voile" onclick="navBascule(false)"></div>
+<div class="panneau-nav" id="panneau-nav"><div class="pn-in">
+  <button class="pn-fermer" type="button" aria-label="Fermer" onclick="navBascule(false)"><span>Fermer</span><span class="f-ico" aria-hidden="true"><i></i><i></i></span></button>
+  <p class="pn-sur">Navigation</p>
+  <ul class="pn-liens">${tous}</ul>
+  <div class="pn-pied"><div class="pn-coord">${coord}</div><div class="pn-lang">{{LANG}}</div></div>
+</div></div>
+<script>function navBascule(o){const h=document.documentElement,t=document.querySelector(".top");if(o===undefined)o=!h.classList.contains("nav-ouvert");h.style.setProperty("--haut-nav",Math.max(0,t.getBoundingClientRect().bottom)+"px");h.classList.toggle("nav-ouvert",o);document.querySelector(".top .burger").setAttribute("aria-expanded",o)}document.addEventListener("keydown",e=>{if(e.key==="Escape")navBascule(false)})</script>
+</header>`;
 }
 
 
@@ -1585,7 +1677,7 @@ s.addEventListener("submit",e=>{e.preventDefault();const d=Object.fromEntries(ne
 
 // Page d'accueil au style de la page d'essai (entête et haut de page du site, reste au nouveau style)
 function accueilEssai(cfg, listings, essai = false) {
-  const acc = pageAccueil(cfg, listings), i0 = acc.indexOf('<header class="top"'), i1 = acc.indexOf("</section>", acc.indexOf('<section class="hero dark')) + 10;
+  const acc = pageAccueil(cfg, listings), i0 = acc.indexOf('<header class="top'), i1 = acc.indexOf("</section>", acc.indexOf('<section class="hero dark')) + 10;
   const versParent = (h) => h.replace(/(href|src)="(?!https?:|#|mailto:|tel:|\.\.\/)([^"]+)"/g, '$1="../$2"').replace(/url\((["']?)assets\//g, "url($1../assets/");
   const c = cfg.courtier;
   const titre = `${c.nom} | Courtier immobilier résidentiel et commercial, Rive-Sud de Montréal`, desc = "Gilles Jr. Dulude, courtier immobilier résidentiel et commercial chez Royal LePage Distinction, sur la Rive-Sud. Vendre, acheter ou investir, accompagné par un ancien entrepreneur en construction.";
@@ -1605,7 +1697,7 @@ ${jsonLd(cfg)}
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">`;
   const haut = acc.slice(i0, i1);
   const opts = { chat: cfg.clavardage ? `<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="${esc(cfg.clavardage)}"></script>` : "", boucles: BOUCLES_JS, avisUrl: AVIS_URL, avis: AVIS_GOOGLE, prixRLP: PRIX.map(([n, y]) => [n + " Royal LePage", String(y)]), rdv: RDV(cfg), rdvAttrs: rdvAttrs(cfg) };
-  if (essai) return pageEssai(cfg, listings, { ...opts, haut: versParent(haut.replace("{{LANG}}", "")), cssAncien: versParent(CSS) + "header.top *,header.top *::before,header.top *::after,.hero .btn{border-radius:0!important}.hero .over{font-size:23px;line-height:1.3;margin-bottom:14px}@media (max-width:860px){.hero .over{font-size:20px}}" });
+  if (essai) return pageEssai(cfg, listings, { ...opts, haut: versParent(haut.replaceAll("{{LANG}}", "")), cssAncien: versParent(CSS) + "header.top *,header.top *::before,header.top *::after,.hero .btn{border-radius:0!important}.hero .over{font-size:23px;line-height:1.3;margin-bottom:14px}@media (max-width:860px){.hero .over{font-size:20px}}" });
   return pageEssai(cfg, listings, { ...opts, P: "", essai: false, tete, haut: "{{APERCU}}" + haut, cssAncien: CSS + "header.top *,header.top *::before,header.top *::after,.hero .btn{border-radius:0!important}.hero .over{font-size:23px;line-height:1.3;margin-bottom:14px}@media (max-width:860px){.hero .over{font-size:20px}}" });
 }
 
@@ -2040,7 +2132,7 @@ export function renderSite(cfg, listings, { apercu = "" } = {}) {
   const alt = (f, lang) => `<link rel="alternate" hreflang="fr-CA" href="${lang === "fr" ? "" : "../"}${f}"><link rel="alternate" hreflang="en-CA" href="${lang === "fr" ? "en/" : ""}${f}">`;
   for (const [f, h] of Object.entries(pagesFr)) {
     out[f] = h.split(/(<script\b[\s\S]*?<\/script>)/).map((x) => x.startsWith("<script") ? x : x.replace(/([A-Za-zÀ-ÿ0-9.»]) ([?!])(?=<|")/g, "$1&nbsp;$2")).join("")
-      .replace("{{LANG}}", `<a class="lang" href="en/${f}" hreflang="en" lang="en" aria-label="English version">EN</a>`)
+      .replaceAll("{{LANG}}", `<a class="lang" href="en/${f}" hreflang="en" lang="en" aria-label="English version">EN</a>`)
       .replace("</head>", alt(f, "fr") + "</head>");
   }
   for (const [f, h] of Object.entries(pagesEn)) {
@@ -2048,7 +2140,7 @@ export function renderSite(cfg, listings, { apercu = "" } = {}) {
       .replace('<html lang="fr-CA">', '<html lang="en-CA">')
       .replace(/(["'(])assets\//g, "$1../assets/")
       .replace(/(assets\/prix\/[a-z0-9-]+)-fr\.webp/g, "$1-en.webp")
-      .replace("{{LANG}}", `<a class="lang" href="../${f}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`)
+      .replaceAll("{{LANG}}", `<a class="lang" href="../${f}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`)
       .replace("</head>", alt(f, "en") + "</head>");
   }
   out["essai/index.html"] = accueilEssai(cfg, fr, true);
