@@ -3,7 +3,7 @@
 
 import { T, R, JS } from "./en.mjs";
 import { existsSync, readFileSync } from "node:fs";
-import { pageEssai, piedDePage, PIED_CSS, bandePhoto, trioPhotos, CARROUSEL_JS } from "./essai.mjs";
+import { pageEssai, piedDePage, PIED_CSS, bandePhoto, trioPhotos, CARROUSEL_JS, DISTINCTIONS, NOTE_RLP } from "./essai.mjs";
 import { motifGD, MOTION_JS } from "./motif.mjs";
 import { ARTICLES, LIENS_RLP, TEXTES as TEXTES_BLOGUE, ARTICLES_RLP, TEXTES_RLP } from "./blogue.mjs";
 const norm = (s) => String(s).replace(/&nbsp;|\u00a0|\u202f/g, " ").replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
@@ -349,6 +349,9 @@ ul.lst li::before{content:"";position:absolute;left:0;top:19px;width:10px;height
 .prix-ligne .an{font:300 30px/1 Gantari,system-ui,sans-serif;color:#B0ADA6}
 .prix-ligne .nm{font:500 14px/1.35 Gantari,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--nb)}
 @media (max-width:860px){.prix-ligne ul{grid-template-columns:1fr 1fr;column-gap:24px}}
+.prix-logos{display:flex;align-items:center;gap:44px;margin:0 0 44px;flex-wrap:wrap}.prix-logos img{height:auto}.prix-logos .haut{width:96px}.prix-logos .rond{width:128px}.prix-logos .large{width:180px}
+.prix-note{font-size:12px;line-height:1.5;color:#6b6866;margin:22px 0 0}.prix-note a{text-decoration:underline}.prix-note sup{font-size:.6em}
+@media (max-width:600px){.prix-logos{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;justify-items:center}.prix-logos .haut{width:88px}.prix-logos .rond{width:120px}.prix-logos .large{width:100%;max-width:160px}}
 .rlp-hero{display:inline-block;margin-bottom:22px}.rlp-hero img{height:52px;width:auto;display:block}
 @media (max-width:860px){.rlp-hero img{height:44px}}
 .badge.new{left:auto;right:14px;background:#B5532F;color:#fff}
@@ -732,7 +735,9 @@ const avisGoogle = () => `<section><div class="wrap">
 
 const prixSection = () => `<section class="prix-ligne"><div class="wrap">
   <p class="over">Distinctions Royal LePage</p>
+  <div class="prix-logos">${DISTINCTIONS.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="assets/prix/${x.logo}" alt="${x.nom} ${DISTINCTIONS.annee}" loading="lazy" decoding="async">`).join("")}</div>
   <ul>${PRIX.map(([n, y]) => `<li><span class="an">${y}</span><span class="nm">${n}</span></li>`).join("")}</ul>
+  ${NOTE_RLP("prix-note")}
 </div></section>`;
 
 function head(cfg, title, desc, extra = "") {

@@ -145,6 +145,7 @@ export const DISTINCTIONS = {
     { nom: "Attestation Diamant", mc: false, logo: "diamant-2026-fr.webp", blanc: "diamant-2026-blanc-fr.webp", large: true },
   ],
 };
+export const NOTE_RLP = (cls = "pa-note") => `<p class="${cls}">Prix et distinctions de Royal LePage<sup>MD</sup>. Consultez les renseignements et les avis importants sur les marques de commerce de Royal LePage<sup>MD</sup> à l'adresse <a href="https://rlp.ca/avisjuridiquesetdecharges" target="_blank" rel="noopener">rlp.ca/avisjuridiquesetdecharges</a>.</p>`;
 export function sectionDistinctions(P = "../", fond = "clair") {
   const d = DISTINCTIONS, blanc = fond === "noir";
   const logos = d.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${blanc ? x.blanc : x.logo}" alt="${esc(x.nom)} ${d.annee}" loading="lazy" decoding="async">`).join("");
@@ -160,8 +161,9 @@ export function sectionDistinctions(P = "../", fond = "clair") {
 <p class="pa-note wrap">Prix et distinctions de Royal LePage<sup>MD</sup>. Consultez les renseignements et les avis importants sur les marques de commerce de Royal LePage<sup>MD</sup> à l'adresse <a href="https://rlp.ca/avisjuridiquesetdecharges" target="_blank" rel="noopener">rlp.ca/avisjuridiquesetdecharges</a>.</p>
 </section>`;
 }
-const VAR_PRIX = process.env.PRIX_VARIANTE || "noir";
+const VAR_PRIX = process.env.PRIX_VARIANTE || "courtier";
 export const DISTINCTIONS_CSS = `
+.e .gilles .pa-note-c{font-size:11px!important;line-height:1.5;color:rgba(249,246,244,.45)!important;margin:14px 0 0!important}.e .gilles .pa-note-c a{text-decoration:underline}.e .gilles .pa-note-c sup{font-size:.6em}
 .e .gilles .pa-logos.mini{display:flex;align-items:center;gap:26px;margin:6px 0 30px}.e .gilles .pa-logos.mini img{height:auto}.e .gilles .pa-logos.mini .haut{width:62px}.e .gilles .pa-logos.mini .rond{width:84px}.e .gilles .pa-logos.mini .large{width:120px}
 @media (max-width:600px){.e .gilles .pa-logos.mini{gap:14px}.e .gilles .pa-logos.mini .haut{width:48px}.e .gilles .pa-logos.mini .rond{width:66px}.e .gilles .pa-logos.mini .large{width:96px}}
 .e .prix-an{padding:110px 0 70px}
@@ -447,7 +449,8 @@ ${rangs.length ? `<section class="sec fiche"><div class="wrap">
     <p class="tag">Le courtier</p>
     <blockquote class="cap">J'ai passé dix ans sur les chantiers avant l'immobilier.</blockquote>
     <p>Je vois ce qui fait la valeur d'une propriété, et ce qui peut nuire à sa vente.</p>
-    ${VAR_PRIX === "courtier" ? `<div class="pa-logos mini">${DISTINCTIONS.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${x.blanc}" alt="${esc(x.nom)} ${DISTINCTIONS.annee}" loading="lazy">`).join("")}</div>` : ""}<div class="distinctions">${(VAR_PRIX === "courtier" ? prixRLP : prixRLP.filter(([, a]) => a !== String(DISTINCTIONS.annee))).slice(0, 3).map(([n, a]) => `<div><span>${esc(n)}</span><span class="mono">${esc(a)}</span></div>`).join("")}</div>
+    ${VAR_PRIX === "courtier" ? `<div class="pa-logos mini">${DISTINCTIONS.prix.map((x) => `<img class="${x.haut ? "haut" : x.large ? "large" : "rond"}" src="${P}assets/prix/${x.blanc}" alt="${esc(x.nom)} ${DISTINCTIONS.annee}" loading="lazy">`).join("")}</div>` : ""}<div class="distinctions">${(VAR_PRIX === "courtier" ? prixRLP : prixRLP.filter(([, a]) => a !== String(DISTINCTIONS.annee))).slice(0, VAR_PRIX === "courtier" ? 4 : 3).map(([n, a]) => `<div><span>${esc(n)}</span><span class="mono">${esc(a)}</span></div>`).join("")}</div>
+    ${VAR_PRIX === "courtier" ? NOTE_RLP("pa-note-c") : ""}
     <div class="tout" style="justify-content:flex-start;margin-top:28px"><a href="${P}a-propos.html">À propos de moi <span class="mono">→</span></a></div>
   </div>
 </div></section>
