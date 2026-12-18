@@ -5,6 +5,14 @@ const MOIS = { janvier: "January", février: "February", mars: "March", avril: "
 const mois = (m) => MOIS[String(m).toLowerCase()] || m;
 
 export const T = {
+  // Page Galerie
+  "Galerie": "Gallery", "Galerie vidéos | Gilles Jr. Dulude, courtier immobilier": "Video gallery | Gilles Jr. Dulude, real estate broker",
+  "Les vidéos des propriétés de Gilles Jr. Dulude, courtier immobilier sur la Rive-Sud, et ses capsules immobilières sur Instagram.": "Property videos by Gilles Jr. Dulude, real estate broker on Montreal’s South Shore, and his real estate clips on Instagram.",
+  "Mes propriétés": "My properties", "en vidéo.": "on video.", "Chaque propriété que je représente mérite d'être vue sous son meilleur jour.": "Every property I represent deserves to be seen at its best.",
+  "Propriétés en vidéo": "Properties on video", "Une mise en valeur": "Showcasing", "qui fait vendre.": "that sells.", "Regarder": "Watch",
+  "Sur Instagram": "On Instagram", "Mes capsules": "My real estate", "immobilières.": "clips.", "Mes conseils, les coulisses de mes ventes et mes nouvelles propriétés.": "My tips, behind the scenes of my sales and my new listings.",
+  "Suivre @gillesjrdulude": "Follow @gillesjrdulude", "Votre propriété en vedette?": "Your property in the spotlight?", "Photos, vidéo et campagnes ciblées pour attirer les bons acheteurs.": "Photos, video and targeted campaigns to attract the right buyers.",
+  "Fermer la vidéo": "Close video", "Voir cette vidéo sur Instagram": "View this video on Instagram",
   "Mes services.": "My services.", "Accompagnement": "Guidance",
   "Le bon prix et une mise en valeur qui vend.": "The right price and staging that sells.",
   "L'œil d'un ancien entrepreneur à chaque visite.": "A former contractor's eye at every visit.",

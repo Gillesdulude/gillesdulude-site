@@ -25,6 +25,7 @@ const PAGES = [
   { file: "marche.html", nav: "Marché" },
   { file: "a-propos.html", nav: "À propos" },
   { file: "contact.html", nav: "Contact" },
+  { file: "galerie.html", nav: "Galerie" },
 ];
 // Variante du panneau de navigation (hamburger) : "deroulant", "tiroir" ou "plein"
 const NAV_VARIANTE = process.env.NAV_VARIANTE || "deroulant";
@@ -628,6 +629,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
 .top .menu a.mobile-seul{display:none}
 .pn-voile{display:none}
 .pn-liens li.pn-mobile{display:none}
+.pn-no .pn-c{display:none}
 .panneau-nav{position:fixed;z-index:19;background:var(--nb);color:var(--bc);visibility:hidden;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;overflow:auto}
 .nav-ouvert .panneau-nav{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .pn-sur{font:500 11px/1 Gantari,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gr);margin:0 0 26px;display:flex;align-items:center;gap:14px}
@@ -678,6 +680,7 @@ dialog#dlg{overflow-y:auto;overflow-x:hidden;max-width:100vw}dialog#dlg .info{ov
   .top .logo img{height:32px}
   .pn-lang a.lang{display:inline-block}
   .pn-liens li.pn-mobile{display:block}
+  .pn-no .pn-o{display:none}.pn-no .pn-c{display:inline}
   .nav-deroulant .pn-liens,.nav-plein .pn-liens{grid-template-columns:1fr}
   .nav-deroulant .pn-in{padding:6px 24px 32px}.nav-plein .pn-in{padding:28px 24px 36px}
   .nav-deroulant .pn-liens a{font-size:22px;padding:15px 0}
@@ -773,8 +776,11 @@ ${jsonLd(cfg)}${extra}
 function header(cfg, current) {
   const cur = (f) => (f === current ? ' aria-current="page"' : "");
   const visibles = PAGES.filter((p) => p.visible).map((p) => `<a href="${p.file}"${cur(p.file)}>${p.nav}</a>`).join("");
-  const panneau = [["vendre.html", "Vendre"], ["acheter.html", "Acheter"], ["investir.html", "Investir"], ["marche.html", "Marché"], ["proprietes.html", "Propriétés"], ["blogue.html", "Blogue"], ["a-propos.html", "À propos"], ["evaluation.html", "Évaluation gratuite"], ["contact.html", "Contact", "pn-mobile"]];
-  const tous = panneau.map(([f, nom, cl], i) => `<li${cl ? ` class="${cl}"` : ""}><a href="${f}"${cur(f)}><span class="pn-no">${String(i + 1).padStart(2, "0")}</span>${nom}</a></li>`).join("");
+  const panneau = [["vendre.html", "Vendre"], ["acheter.html", "Acheter"], ["investir.html", "Investir"], ["marche.html", "Marché"], ["proprietes.html", "Propriétés"], ["blogue.html", "Blogue"], ["a-propos.html", "À propos"], ["evaluation.html", "Évaluation gratuite"], ["contact.html", "Contact", "pn-mobile"], ["galerie.html", "Galerie"]];
+  // Numéro au cellulaire (toutes les entrées) et à l'ordi (sans les entrées pn-mobile)
+  const no = (n) => String(n).padStart(2, "0");
+  let nOrdi = 0;
+  const tous = panneau.map(([f, nom, cl], i) => { if (!cl) nOrdi++; const num = cl || nOrdi === i + 1 ? no(i + 1) : `<span class="pn-o">${no(nOrdi)}</span><span class="pn-c">${no(i + 1)}</span>`; return `<li${cl ? ` class="${cl}"` : ""}><a href="${f}"${cur(f)}><span class="pn-no">${num}</span>${nom}</a></li>`; }).join("");
   const c = cfg.courtier || {};
   const coord = [c.telephone ? `<a href="${telHref(c.telephone)}">${esc(c.telephone)}</a>` : "", c.courriel ? `<a href="mailto:${esc(c.courriel)}">${esc(c.courriel)}</a>` : ""].join("");
   return `{{APERCU}}
@@ -1498,6 +1504,76 @@ x.onclick=()=>{vd.pause();fermer()};vd.addEventListener("ended",()=>{fermer();vd
 ` + footer(cfg, { sansClavardage: true }) + end;
 }
 
+// ---------- Galerie vidéos (demande de Gilles, 18 déc. 2026) ----------
+// Contenu : contenu/galerie.json. Les vidéos des propriétés restent même après la vente (vidéos de Gilles, sans prix ni statut Centris).
+function pageGalerie(cfg) {
+  const f = "contenu/galerie.json";
+  const g = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
+  const props = g.proprietes || [];
+  const ig = (g.instagram || []).map((u) => String(u).match(/^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|reels)\/([\w-]+)/)).filter(Boolean).map((m) => `https://www.instagram.com/${m[1] === "p" ? "p" : "reel"}/${m[2]}/`);
+  const insta = cfg.reseaux?.instagram || "https://www.instagram.com/gillesjrdulude/";
+  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const tuiles = props.map((p, i) => `<button type="button" class="gv" data-i="${i}">
+    <span class="gv-img"><img src="${esc(p.affiche)}" alt="" loading="lazy">${p.boucle ? `<video class="gv-boucle" muted loop playsinline preload="none" src="${esc(p.boucle)}"></video>` : ""}<span class="gv-voile"></span><span class="gv-play">${play}</span></span>
+    <span class="gv-txt"><span class="gv-ville">${esc(p.ville)}</span><span class="gv-rue">${esc(p.rue)}</span><span class="gv-duree">Regarder${p.duree ? ` · ${esc(p.duree)}` : ""}</span></span>
+  </button>`).join("");
+  const igBloc = ig.length ? `<div class="gv-ig">${ig.map((u) => `<blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14"><a href="${u}" target="_blank" rel="noopener">Voir cette vidéo sur Instagram</a></blockquote>`).join("")}</div><script async src="https://www.instagram.com/embed.js"></script>` : "";
+  const css = `<style>
+.gv-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.gv{all:unset;cursor:pointer;display:block;color:var(--nb)}
+.gv-img{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--nb)}
+.gv-img img,.gv-boucle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.gv-boucle{opacity:0}.gv.joue .gv-boucle{opacity:1}
+.gv:hover .gv-img img,.gv:hover .gv-boucle{transform:scale(1.03)}
+.gv-voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,15,12,0) 55%,rgba(19,15,12,.55))}
+.gv-play{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:1px solid rgba(249,246,244,.85);color:#F9F6F4;background:rgba(19,15,12,.3);transition:background .3s}
+.gv-play svg{width:22px;height:22px;margin-left:3px}
+.gv:hover .gv-play,.gv:focus-visible .gv-play{background:rgba(249,246,244,.16)}
+.gv:focus-visible{outline:2px solid var(--nb);outline-offset:4px}
+.gv-txt{display:flex;flex-direction:column;gap:6px;padding:20px 0 0;border-bottom:1px solid var(--line);padding-bottom:18px}
+.gv-ville{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ch)}
+.gv-rue{font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.gv-duree{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ch)}
+.gv-ig{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start;margin-top:44px}
+.gv-ig .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important}
+.ig-suivre{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.ig-suivre h2{margin:0}
+.gv-dlg{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#130F0C}
+.gv-dlg::backdrop{background:#130F0C}
+.gv-dlg video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#130F0C}
+.gv-x{position:absolute;z-index:2;top:16px;right:16px;display:flex;align-items:center;gap:10px;border:1px solid rgba(249,246,244,.5);background:rgba(19,15,12,.6);color:#F9F6F4;font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+.gv-x:hover{background:rgba(249,246,244,.14)}
+html.gv-lock{overflow:hidden}
+@media (max-width:1000px){.gv-grille,.gv-ig{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.gv-grille,.gv-ig{grid-template-columns:1fr;gap:36px}.gv-rue{font-size:20px}.gv-play{width:52px;height:52px;left:18px;bottom:18px}}
+</style>`;
+  return head(cfg, "Galerie vidéos | Gilles Jr. Dulude, courtier immobilier", "Les vidéos des propriétés de Gilles Jr. Dulude, courtier immobilier sur la Rive-Sud, et ses capsules immobilières sur Instagram.", css) +
+    header(cfg, "galerie.html") +
+    pageHero("Galerie", "Mes propriétés <em>en vidéo.</em>", "Chaque propriété que je représente mérite d'être vue sous son meilleur jour.") + `
+<section><div class="wrap">
+  <p class="over">Propriétés en vidéo</p>
+  <h2 style="margin-bottom:44px">Une mise en valeur <em>qui fait vendre.</em></h2>
+  <div class="gv-grille">${tuiles}</div>
+</div></section>
+
+<section class="beige"><div class="wrap">
+  <div class="ig-suivre"><div><p class="over">Sur Instagram</p><h2>Mes capsules <em>immobilières.</em></h2><p class="lead" style="margin:18px 0 0;max-width:560px">Mes conseils, les coulisses de mes ventes et mes nouvelles propriétés.</p></div>
+  <a class="btn" href="${esc(insta)}" target="_blank" rel="noopener">Suivre @gillesjrdulude <span class="fl">→</span></a></div>
+  ${igBloc}
+</div></section>
+
+${band("Votre propriété en vedette?", "Photos, vidéo et campagnes ciblées pour attirer les bons acheteurs.", "Obtenir mon évaluation", "evaluation.html", "")}
+
+<dialog class="gv-dlg" id="gvdlg" aria-label="Vidéo"><button type="button" class="gv-x" aria-label="Fermer la vidéo">Fermer <span aria-hidden="true">✕</span></button></dialog>
+<script>(()=>{const P=${JSON.stringify(props.map((p) => ({ v: p.video, a: p.affiche })))},d=document.getElementById("gvdlg");
+const fermer=()=>{const v=d.querySelector("video");if(v){v.pause();v.remove()}document.documentElement.classList.remove("gv-lock");if(d.open)d.close()};
+document.querySelectorAll(".gv").forEach(b=>{const p=P[b.dataset.i],l=b.querySelector(".gv-boucle");
+ b.addEventListener("click",()=>{fermer();const v=document.createElement("video");v.src=p.v;v.controls=true;v.autoplay=true;v.playsInline=true;if(p.a)v.poster=p.a;d.appendChild(v);document.documentElement.classList.add("gv-lock");if(d.showModal)d.showModal();else d.setAttribute("open","");v.play().catch(()=>{})});
+ if(l&&matchMedia("(hover:hover)").matches){b.addEventListener("mouseenter",()=>l.play().then(()=>b.classList.add("joue")).catch(()=>{}));b.addEventListener("mouseleave",()=>{l.pause();b.classList.remove("joue")})}});
+d.querySelector(".gv-x").addEventListener("click",fermer);d.addEventListener("close",fermer);})();</script>
+` + footer(cfg) + end;
+}
+
 function pageConfidentialite(cfg) {
   const c = cfg.courtier;
   const courriel = esc(c.courriel), tel = esc(c.telephone);
@@ -2081,6 +2157,7 @@ function rendrePages(cfg, listings, banner) {
     "liens.html": pageLiens(cfg),
     "approbation.html": pageApprobation(cfg),
     "noel.html": pageNoel(cfg),
+    "galerie.html": pageGalerie(cfg),
   };
   for (const a of ARTICLES_RLP) pages[a.slug] = pageArticleRLP(cfg, a);
   for (const a of ARTICLES_PUBLIES()) pages[a.slug] = pageArticle(cfg, a);

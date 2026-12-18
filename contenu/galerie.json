@@ -1,0 +1,30 @@
+{
+  "_aide": "Page Galerie (galerie.html). proprietes : vidéos des inscriptions de Gilles, gardées même après la vente (aucune donnée Centris : pas de prix ni de statut). instagram : liens de publications ou de Reels (https://www.instagram.com/reel/XXXX/), du plus récent au plus ancien.",
+  "proprietes": [
+    {
+      "rue": "Chemin Compton",
+      "ville": "Bromont",
+      "video": "assets/videos/compton-hd.mp4",
+      "boucle": "assets/videos/compton-boucle-hd.mp4",
+      "affiche": "assets/videos/compton-galerie.jpg",
+      "duree": "1 min 02"
+    },
+    {
+      "rue": "Chemin des Patriotes",
+      "ville": "Richelieu",
+      "video": "assets/videos/patriotes-hd.mp4",
+      "boucle": "assets/videos/patriotes-boucle-hd.mp4",
+      "affiche": "assets/videos/patriotes-galerie.jpg",
+      "duree": "1 min 16"
+    },
+    {
+      "rue": "Rue Bonnier",
+      "ville": "Montréal",
+      "video": "assets/videos/bonnier-hd.mp4",
+      "boucle": "assets/videos/bonnier-boucle-hd.mp4",
+      "affiche": "assets/videos/bonnier-hd.jpg",
+      "duree": "2 min 43"
+    }
+  ],
+  "instagram": []
+}
